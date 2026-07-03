@@ -1,0 +1,2463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Interactiva del Betta · Colores, Colas y Cuerpo</title>
+<style>
+  :root{
+    --bg-page:#f5f7fc;
+    --bg-card:#ffffff;
+    --panel:#ffffff;
+    --panel-border:#e8ebf3;
+    --text:#20243a;
+    --text-dim:#6b7385;
+    --accent:#06b6d4;
+    --accent-2:#f97316;
+    --accent-3:#8b5cf6;
+    --radius:18px;
+    --shadow:0 4px 18px rgba(32,36,58,.06);
+    --shadow-hover:0 10px 28px rgba(32,36,58,.12);
+    /* Category colors — one vivid hue per section, for a colorful (not monotone) feel */
+    --c-inicio:#06b6d4;
+    --c-colores:#ec4899;
+    --c-pureza:#3b82f6;
+    --c-colas:#f97316;
+    --c-cuerpo:#22c55e;
+    --c-galeria:#eab308;
+    --c-cria:#f43f5e;
+    --c-camino:#8b5cf6;
+    --c-constructor:#06b6d4;
+    --c-checklist:#84cc16;
+    --c-glosario:#6366f1;
+    --c-mercado:#f59e0b;
+    --c-tiendas:#f43f5e;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(circle at 10% 0%, rgba(6,182,212,.08) 0%, transparent 40%),
+      radial-gradient(circle at 95% 15%, rgba(236,72,153,.07) 0%, transparent 40%),
+      radial-gradient(circle at 50% 100%, rgba(139,92,246,.06) 0%, transparent 45%),
+      var(--bg-page);
+    background-attachment:fixed;
+    min-height:100vh;
+    line-height:1.5;
+  }
+  a{color:inherit;}
+  .app{
+    display:grid;
+    grid-template-columns:240px 1fr;
+    min-height:100vh;
+  }
+  /* ---- Sidebar ---- */
+  .sidebar{
+    position:sticky;
+    top:0;
+    height:100vh;
+    padding:24px 14px;
+    border-right:1px solid var(--panel-border);
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(10px);
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:0 8px 18px;
+    margin-bottom:10px;
+    border-bottom:1px solid var(--panel-border);
+  }
+  .brand-logo{
+    width:34px;height:34px;flex:none;
+  }
+  .brand-title{font-weight:800;font-size:15px;letter-spacing:.3px;}
+  .brand-sub{font-size:11px;color:var(--text-dim);}
+  .nav-btn{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 12px;border-radius:12px;
+    background:transparent;border:1px solid transparent;
+    color:var(--text-dim);cursor:pointer;
+    font-size:14px;text-align:left;font-weight:600;
+    transition:transform .12s ease, background .15s ease, color .15s ease;
+  }
+  .nav-btn:hover{background:#f1f3fa;color:var(--text);transform:translateX(2px);}
+  .nav-btn:active{transform:scale(.97);}
+  .nav-btn.active{
+    background:color-mix(in srgb, var(--nav-color, var(--accent)) 14%, white);
+    color:var(--nav-color, var(--accent));
+  }
+  .nav-btn .dot{width:8px;height:8px;border-radius:50%;background:var(--nav-color, currentColor);opacity:.9;flex:none;}
+  .nav-btn[data-section="inicio"]{--nav-color:var(--c-inicio);}
+  .nav-btn[data-section="colores"]{--nav-color:var(--c-colores);}
+  .nav-btn[data-section="pureza"]{--nav-color:var(--c-pureza);}
+  .nav-btn[data-section="colas"]{--nav-color:var(--c-colas);}
+  .nav-btn[data-section="cuerpo"]{--nav-color:var(--c-cuerpo);}
+  .nav-btn[data-section="galeria"]{--nav-color:var(--c-galeria);}
+  .nav-btn[data-section="cria"]{--nav-color:var(--c-cria);}
+  .nav-btn[data-section="camino"]{--nav-color:var(--c-camino);}
+  .nav-btn[data-section="constructor"]{--nav-color:var(--c-constructor);}
+  .nav-btn[data-section="checklist"]{--nav-color:var(--c-checklist);}
+  .nav-btn[data-section="glosario"]{--nav-color:var(--c-glosario);}
+  .nav-btn[data-section="mercado"]{--nav-color:var(--c-mercado);}
+  .nav-btn[data-section="tiendas"]{--nav-color:var(--c-tiendas);}
+  .sidebar-footer{margin-top:auto;font-size:11px;color:var(--text-dim);padding:8px;opacity:.7;}
+
+  /* ---- Main ---- */
+  main{padding:36px clamp(16px,4vw,56px);max-width:1180px;}
+  section{display:none;animation:fade .35s ease;}
+  section.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  h1.page-title{font-size:clamp(26px,3vw,38px);margin:0 0 6px;font-weight:800;letter-spacing:-.5px;}
+  .lead{color:var(--text-dim);max-width:760px;margin-bottom:28px;font-size:15px;}
+
+  .grid{display:grid;gap:16px;}
+  .grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));}
+  .grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--panel-border);
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:var(--shadow);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+
+  /* Color swatch cards */
+  .color-card{padding:0;overflow:hidden;cursor:pointer;}
+  .color-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+  .color-card:active{transform:scale(.98) translateY(-1px);}
+  .swatch{
+    height:78px;width:100%;
+    position:relative;
+  }
+  .swatch::after{
+    content:attr(data-hex);
+    position:absolute;bottom:6px;right:10px;
+    font-size:10px;color:#fff;font-family:monospace;mix-blend-mode:difference;
+  }
+  .color-card .body{padding:14px 16px 16px;}
+  .color-card h3{margin:0 0 4px;font-size:16px;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+  .tag{
+    font-size:11px;padding:2px 8px;border-radius:20px;
+    background:#f1f3fa;color:var(--text-dim);border:1px solid var(--panel-border);
+  }
+  .details{
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+    font-size:13px;color:var(--text-dim);
+  }
+  .color-card.open .details{max-height:600px;}
+  .details h4{color:var(--text);font-size:12.5px;margin:12px 0 4px;text-transform:uppercase;letter-spacing:.5px;}
+  .details ul{margin:0;padding-left:18px;}
+  .details li{margin-bottom:4px;}
+  .chevron{float:right;transition:transform .25s ease;color:var(--text-dim);}
+  .color-card.open .chevron{transform:rotate(180deg);}
+
+  /* Purity accordion */
+  .acc-item{border:1px solid var(--panel-border);border-radius:14px;margin-bottom:10px;overflow:hidden;background:var(--bg-card);box-shadow:var(--shadow);transition:box-shadow .15s ease;}
+  .acc-item:hover{box-shadow:var(--shadow-hover);}
+  .acc-head{
+    display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;
+    font-weight:700;font-size:14.5px;
+  }
+  .acc-head:active{transform:scale(.99);}
+  .acc-head .num{
+    width:26px;height:26px;border-radius:50%;background:color-mix(in srgb, var(--accent) 16%, white);
+    color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:12px;flex:none;
+  }
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 16px;font-size:13.5px;color:var(--text-dim);}
+  .acc-item.open .acc-body{max-height:400px;padding:0 16px 16px 54px;}
+  .acc-item.open .acc-head{color:var(--accent);}
+  .acc-body ul{padding-left:18px;margin:6px 0;}
+  .acc-body li{margin-bottom:5px;}
+
+  /* Tail / body cards */
+  .tail-card{text-align:center;}
+  .tail-card svg{width:100%;height:110px;margin-bottom:8px;}
+  .tail-card h3{margin:4px 0 2px;font-size:15px;}
+  .tail-card .abbr{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.5px;}
+  .tail-card p{font-size:12.5px;color:var(--text-dim);margin:8px 0 0;text-align:left;}
+  .tail-card ul{font-size:12px;color:var(--text-dim);text-align:left;padding-left:16px;margin:8px 0 0;}
+
+  /* Photo-card catalog style */
+  .photo-card{
+    position:relative;padding:0;overflow:hidden;cursor:pointer;
+    min-height:210px;display:flex;flex-direction:column;justify-content:flex-end;
+    background:linear-gradient(135deg, #eef6fb, #fdeef7);
+    border:1px solid var(--panel-border);
+    box-shadow:var(--shadow);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .photo-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+  .photo-card:active{transform:scale(.98) translateY(-1px);}
+  .photo-card .corner{position:absolute;width:20px;height:20px;border:2px solid var(--accent);opacity:.7;pointer-events:none;}
+  .photo-card .corner-tl{top:9px;right:9px;border-left:none;border-bottom:none;}
+  .photo-card .corner-br{bottom:9px;left:9px;border-right:none;border-top:none;}
+  .photo-stage{position:absolute;left:-10%;top:0;width:78%;height:100%;display:flex;align-items:center;justify-content:center;}
+  .photo-stage img.fish-photo{
+    width:100%;height:88%;object-fit:contain;object-position:left center;
+    filter:drop-shadow(0 14px 18px rgba(32,36,58,.25));
+  }
+  .photo-stage .fish-fallback{width:100%;height:88%;display:flex;align-items:center;}
+  .photo-stage .fish-fallback svg{width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(32,36,58,.2));}
+  .card-label{position:relative;z-index:2;margin-left:auto;text-align:right;padding:16px 16px 14px;
+    background:linear-gradient(90deg, transparent, rgba(32,36,58,.5) 35%, rgba(20,22,38,.88) 70%);
+    width:100%;}
+  .card-label .tag-code{display:block;font-size:12px;color:#5eead4;font-weight:700;letter-spacing:1.5px;}
+  .card-label .tag-name{display:block;font-size:18px;color:#fff;font-weight:800;line-height:1.2;}
+  .card-badge{position:absolute;top:10px;left:10px;z-index:3;}
+  .photo-card .details{max-height:0;overflow:hidden;position:relative;z-index:2;background:var(--bg-card);transition:max-height .3s ease;}
+  .photo-card.open .details{max-height:600px;padding:14px 16px 16px;border-top:1px solid var(--panel-border);}
+  .photo-credit{font-size:10px;color:#fff;opacity:.7;position:absolute;bottom:4px;right:12px;z-index:2;text-shadow:0 1px 2px rgba(0,0,0,.4);}
+
+  /* Quick-ask horizontal bar */
+  .quick-ask-bar{
+    display:flex;align-items:center;gap:10px;margin:26px 0 8px;padding:10px 10px 10px 18px;
+    background:linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, white), color-mix(in srgb, var(--accent-3) 8%, white));
+    border:1px solid var(--panel-border);border-radius:16px;
+    transition:box-shadow .15s ease;box-shadow:var(--shadow);
+  }
+  .quick-ask-bar:focus-within{box-shadow:var(--shadow-hover);}
+  .quick-ask-bar .qa-icon{font-size:18px;flex:none;}
+  .quick-ask-bar input{
+    flex:1;background:transparent;border:none;color:var(--text);font-size:14px;padding:8px 0;outline:none;
+  }
+  .quick-ask-bar button{
+    flex:none;padding:9px 18px;border-radius:12px;border:none;cursor:pointer;font-weight:700;font-size:13px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-3));color:#fff;
+    transition:transform .12s ease;
+  }
+  .quick-ask-bar button:active{transform:scale(.94);}
+
+  /* Weekly news panel */
+  .news-panel{
+    position:fixed;bottom:100px;right:22px;z-index:150;
+    width:290px;max-width:calc(100vw - 32px);max-height:280px;
+    background:var(--bg-card);
+    border:1px solid var(--panel-border);border-radius:16px;
+    box-shadow:var(--shadow-hover);
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+  .news-panel .news-head{
+    padding:10px 14px;border-bottom:1px solid var(--panel-border);font-size:12.5px;font-weight:700;
+    display:flex;align-items:center;gap:8px;background:color-mix(in srgb, var(--c-mercado) 10%, white);
+  }
+  .news-panel .news-head .dot-live{width:7px;height:7px;border-radius:50%;background:var(--c-mercado);box-shadow:0 0 6px var(--c-mercado);}
+  .news-list{overflow-y:auto;padding:6px 0;scrollbar-width:thin;scrollbar-color:var(--accent) transparent;}
+  .news-list::-webkit-scrollbar{width:6px;}
+  .news-list::-webkit-scrollbar-thumb{background:color-mix(in srgb, var(--accent) 50%, white);border-radius:6px;}
+  .news-item{padding:9px 14px;border-bottom:1px solid var(--panel-border);font-size:12px;color:var(--text-dim);}
+  .news-item b{color:var(--text);}
+  .news-item .news-date{display:block;font-size:10px;color:var(--c-mercado);margin-top:3px;font-weight:700;}
+  .news-foot{padding:7px 14px;font-size:10px;color:var(--text-dim);opacity:.8;border-top:1px solid var(--panel-border);}
+  @media(max-width:900px){
+    .news-panel{right:10px;bottom:90px;width:250px;max-height:220px;}
+  }
+
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:720px){.compare{grid-template-columns:1fr;}}
+  .compare .card h2{margin-top:0;}
+  .compare table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;}
+  .compare td{padding:6px 4px;border-top:1px solid var(--panel-border);color:var(--text-dim);vertical-align:top;}
+  .compare td:first-child{color:var(--text);width:38%;font-weight:600;}
+
+  .callout{
+    border-left:4px solid var(--accent-2);
+    background:color-mix(in srgb, var(--accent-2) 8%, white);
+    padding:14px 16px;border-radius:0 14px 14px 0;font-size:13.5px;margin:22px 0;color:var(--text-dim);
+  }
+  .callout b{color:var(--text);}
+
+  /* Builder */
+  .builder{display:grid;grid-template-columns:340px 1fr;gap:24px;}
+  @media(max-width:820px){.builder{grid-template-columns:1fr;}}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-dim);margin-bottom:6px;font-weight:700;}
+  select{
+    width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--panel-border);
+    background:var(--bg-card);color:var(--text);font-size:14px;cursor:pointer;
+    transition:box-shadow .15s ease, border-color .15s ease;
+  }
+  select:hover, select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);}
+  .preview-wrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;}
+  .preview-stage{
+    width:100%;max-width:480px;aspect-ratio:16/10;border-radius:20px;
+    background:linear-gradient(135deg, #eef6fb, #fdeef7);
+    border:1px solid var(--panel-border);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;
+    box-shadow:var(--shadow);
+  }
+  .preview-summary{width:100%;max-width:480px;}
+  .preview-summary h3{margin:0 0 6px;font-size:17px;}
+  .preview-summary p{font-size:13.5px;color:var(--text-dim);margin:4px 0;}
+  .score-box{
+    margin-top:10px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb, var(--accent) 8%, white);
+    border:1px solid color-mix(in srgb, var(--accent) 25%, white);font-size:13px;
+  }
+
+  /* Checklist */
+  .checklist{display:flex;flex-direction:column;gap:8px;margin:14px 0;}
+  .checklist label{
+    display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--text-dim);
+    padding:10px 12px;border:1px solid var(--panel-border);border-radius:12px;background:var(--bg-card);cursor:pointer;
+    transition:box-shadow .15s ease, transform .1s ease;box-shadow:var(--shadow);
+  }
+  .checklist label:hover{box-shadow:var(--shadow-hover);}
+  .checklist label:active{transform:scale(.99);}
+  .checklist input{margin-top:3px;accent-color:var(--c-checklist);}
+  .score-meter{height:10px;border-radius:6px;background:#eef0f7;overflow:hidden;margin:10px 0;}
+  .score-meter .fill{height:100%;width:0%;background:linear-gradient(90deg,var(--c-checklist),var(--accent));transition:width .3s ease;}
+
+  /* Glossary */
+  .search-box{
+    width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--panel-border);
+    background:var(--bg-card);color:var(--text);font-size:14px;margin-bottom:18px;
+    transition:box-shadow .15s ease, border-color .15s ease;
+  }
+  .search-box:focus{outline:none;border-color:var(--c-glosario);box-shadow:0 0 0 3px color-mix(in srgb, var(--c-glosario) 15%, transparent);}
+  .glossary-item{padding:12px 0;border-bottom:1px solid var(--panel-border);}
+  .glossary-item b{color:var(--c-glosario);}
+  .glossary-item p{margin:4px 0 0;color:var(--text-dim);font-size:13.5px;}
+
+  /* Species toggle (cría) */
+  .species-toggle{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap;}
+  .species-toggle button{
+    padding:10px 18px;border-radius:20px;border:1px solid var(--panel-border);
+    background:var(--bg-card);color:var(--text-dim);cursor:pointer;font-size:14px;font-weight:700;
+    transition:transform .12s ease, background .15s ease, color .15s ease, border-color .15s ease;
+    box-shadow:var(--shadow);
+  }
+  .species-toggle button:hover{border-color:var(--accent);color:var(--text);}
+  .species-toggle button:active{transform:scale(.95);}
+  .species-toggle button.active{background:linear-gradient(135deg,var(--accent),var(--accent-3));color:#fff;border-color:transparent;}
+
+  /* Table card (comparisons) */
+  .table-card{overflow-x:auto;}
+  .table-card table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+  .table-card td, .table-card th{padding:9px 8px;border-top:1px solid var(--panel-border);color:var(--text-dim);vertical-align:top;text-align:left;}
+  .table-card th{color:var(--text);font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;}
+  .table-card td:first-child{color:var(--text);font-weight:600;width:22%;}
+
+  /* Breeder path stage cards */
+  .stage-card{border:1px solid var(--panel-border);border-radius:16px;padding:18px 20px;margin-bottom:14px;background:var(--bg-card);box-shadow:var(--shadow);transition:box-shadow .15s ease;}
+  .stage-card:hover{box-shadow:var(--shadow-hover);}
+  .stage-card h3{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:10px;}
+  .stage-card .stage-icon{font-size:20px;}
+  .stage-card ul{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--text-dim);}
+  .stage-card li{margin-bottom:6px;}
+  .stage-card.novato{border-left:5px solid #22c55e;}
+  .stage-card.experimentado{border-left:5px solid #f97316;}
+  .stage-card.premiado{border-left:5px solid #eab308;}
+
+  /* Badge pills (tail x color, head features) */
+  .badge-pill{
+    display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 9px;border-radius:20px;
+    background:color-mix(in srgb, var(--accent-2) 14%, white);color:#c2410c;border:1px solid color-mix(in srgb, var(--accent-2) 30%, white);
+  }
+
+  /* Champion gallery */
+  .champion-card{text-align:center;position:relative;overflow:hidden;background:linear-gradient(160deg,#fffbea,#ffffff);}
+  .champion-card::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 50% 0%, rgba(234,179,8,.14), transparent 60%);
+    pointer-events:none;
+  }
+  .champion-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+  .champion-card:active{transform:scale(.98);}
+  .champion-card svg{width:100%;height:120px;margin-bottom:6px;}
+  .champion-card h3{font-size:15.5px;margin:8px 0 4px;}
+  .champion-card p{font-size:12.5px;color:var(--text-dim);text-align:left;margin-top:10px;}
+  .champion-crown{font-size:18px;margin-bottom:2px;}
+
+  /* Builder species fields */
+  .builder-species-fields{display:none;}
+  .builder-species-fields.active{display:block;}
+
+  /* Sub-toggle inside a section (species already visited) */
+  .section-toggle-wrap{display:none;}
+  .section-toggle-wrap.active{display:block;}
+
+  /* Language switch */
+  .lang-switch{
+    position:fixed;top:14px;right:18px;z-index:200;
+    display:flex;gap:4px;padding:5px;border-radius:14px;
+    background:rgba(255,255,255,.85);border:1px solid var(--panel-border);backdrop-filter:blur(8px);
+    box-shadow:var(--shadow);
+  }
+  .lang-switch button{
+    padding:6px 10px;border-radius:10px;border:1px solid transparent;background:transparent;
+    color:var(--text-dim);font-size:12.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;
+    transition:transform .12s ease, background .15s ease;
+  }
+  .lang-switch button:active{transform:scale(.92);}
+  .lang-switch button.active{background:color-mix(in srgb, var(--accent) 16%, white);color:var(--accent);}
+  .lang-note{
+    border-left:4px solid var(--accent-3);background:color-mix(in srgb, var(--accent-3) 8%, white);
+    padding:12px 14px;border-radius:0 14px 14px 0;font-size:12.5px;color:var(--text-dim);margin:16px 0;
+  }
+
+  /* Market / shop cards */
+  .shop-card h3{margin:0 0 4px;font-size:15.5px;}
+  .shop-card .shop-loc{font-size:11.5px;color:var(--c-tiendas);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;font-weight:700;}
+  .shop-card p{font-size:13px;color:var(--text-dim);margin:6px 0 0;}
+  .verify-tag{
+    display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:20px;margin-top:8px;
+    background:color-mix(in srgb, #22c55e 15%, white);color:#15803d;border:1px solid color-mix(in srgb, #22c55e 30%, white);
+  }
+
+  /* Chatbot widget */
+  .chat-fab{
+    position:fixed;bottom:22px;right:22px;z-index:300;
+    width:58px;height:58px;border-radius:50%;border:none;cursor:pointer;
+    background:linear-gradient(135deg,var(--accent),var(--accent-3));
+    box-shadow:0 8px 24px rgba(6,182,212,.35), 0 0 0 4px rgba(255,255,255,.6);
+    display:flex;align-items:center;justify-content:center;font-size:26px;
+    transition:transform .15s ease;
+  }
+  .chat-fab:hover{transform:scale(1.08);}
+  .chat-fab:active{transform:scale(.94);}
+  .chat-panel{
+    position:fixed;bottom:92px;right:22px;z-index:300;
+    width:360px;max-width:calc(100vw - 32px);height:480px;max-height:70vh;
+    background:var(--bg-card);
+    border:1px solid var(--panel-border);border-radius:18px;
+    box-shadow:0 20px 50px rgba(32,36,58,.18);
+    display:none;flex-direction:column;overflow:hidden;
+  }
+  .chat-panel.open{display:flex;}
+  .chat-head{
+    padding:14px 16px;border-bottom:1px solid var(--panel-border);
+    display:flex;align-items:center;gap:10px;
+    background:color-mix(in srgb, var(--accent) 8%, white);
+  }
+  .chat-head .dot-live{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;flex:none;}
+  .chat-head-title{font-weight:800;font-size:14px;}
+  .chat-head-sub{font-size:10.5px;color:var(--text-dim);}
+  .chat-close{margin-left:auto;background:none;border:none;color:var(--text-dim);font-size:18px;cursor:pointer;line-height:1;transition:transform .12s ease;}
+  .chat-close:active{transform:scale(.85);}
+  .chat-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fafbfe;}
+  .chat-msg{max-width:85%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.45;white-space:pre-line;}
+  .chat-msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--panel-border);border-bottom-left-radius:4px;box-shadow:var(--shadow);}
+  .chat-msg.user{align-self:flex-end;background:linear-gradient(135deg,var(--accent),var(--accent-3));color:#fff;border-bottom-right-radius:4px;}
+  .chat-typing{align-self:flex-start;display:flex;gap:4px;padding:10px 14px;background:#fff;border-radius:14px;border-bottom-left-radius:4px;box-shadow:var(--shadow);}
+  .chat-typing span{width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.5;animation:chatBlink 1.1s infinite ease-in-out;}
+  .chat-typing span:nth-child(2){animation-delay:.15s;}
+  .chat-typing span:nth-child(3){animation-delay:.3s;}
+  @keyframes chatBlink{0%,80%,100%{opacity:.25;transform:scale(0.85);}40%{opacity:1;transform:scale(1);}}
+  .chat-input-row{display:flex;gap:8px;padding:12px;border-top:1px solid var(--panel-border);background:#fff;}
+  .chat-input{
+    flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--panel-border);
+    background:#f5f7fc;color:var(--text);font-size:13px;
+  }
+  .chat-input:focus{outline:none;border-color:var(--accent);}
+  .chat-send{
+    width:40px;height:40px;border-radius:12px;border:none;cursor:pointer;flex:none;
+    background:linear-gradient(135deg,var(--accent),var(--accent-3));color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:16px;
+    transition:transform .12s ease;
+  }
+  .chat-send:active{transform:scale(.9);}
+
+  /* Global press feedback for every interactive element */
+  button, .nav-btn, .species-toggle button, .lang-switch button, select,
+  .color-card, .photo-card, .champion-card, .stage-card, .acc-head{
+    -webkit-tap-highlight-color:transparent;
+  }
+  button:not(:disabled){cursor:pointer;}
+
+  /* Ripple effect (JS-spawned) */
+  .ripple-el{
+    position:absolute;border-radius:50%;transform:scale(0);
+    background:radial-gradient(circle, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 70%);
+    pointer-events:none;animation:rippleAnim .6s ease-out forwards;z-index:5;
+  }
+  @keyframes rippleAnim{to{transform:scale(2.6);opacity:0;}}
+
+  /* Mobile nav */
+  .mobile-topnav{display:none;}
+  @media(max-width:900px){
+    .app{grid-template-columns:1fr;}
+    .sidebar{display:none;}
+    .mobile-topnav{
+      display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;z-index:10;
+      padding:12px 12px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--panel-border);
+    }
+    .mobile-topnav button{
+      flex:none;padding:8px 12px;border-radius:20px;font-size:12.5px;border:1px solid var(--panel-border);
+      background:#fff;color:var(--text-dim);white-space:nowrap;font-weight:700;
+      transition:transform .12s ease;
+    }
+    .mobile-topnav button:active{transform:scale(.94);}
+    .mobile-topnav button.active{background:linear-gradient(135deg,var(--accent),var(--accent-3));color:#fff;border-color:transparent;}
+    .mobile-topnav{padding-right:126px;}
+    main{padding:24px 18px;}
+    .lang-switch{padding:3px;gap:2px;top:9px;right:10px;}
+    .lang-switch button{padding:5px 7px;font-size:11px;}
+    .chat-panel{right:10px;bottom:82px;}
+    .chat-fab{right:14px;bottom:14px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-topnav" id="mobileNav"></div>
+
+<div class="lang-switch" id="langSwitch">
+  <button data-lang="es" class="active">🇪🇸 ES</button>
+  <button data-lang="en">🇬🇧 EN</button>
+  <button data-lang="ru">🇷🇺 RU</button>
+</div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebarNav">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 40 40"><path d="M4 20 C10 6, 26 6, 34 12 C29 14 29 26 34 28 C26 34 10 34 4 20 Z" fill="#06b6d4" opacity=".9"/><circle cx="12" cy="17" r="1.6" fill="#0b2530"/></svg>
+      <div>
+        <div class="brand-title" data-i18n="brand_title">Guía del Betta</div>
+        <div class="brand-sub" data-i18n="brand_sub">Color · Cola · Cuerpo</div>
+      </div>
+    </div>
+    <button class="nav-btn active" data-section="inicio"><span class="dot"></span><span data-i18n="nav_inicio">Inicio</span></button>
+    <button class="nav-btn" data-section="colores"><span class="dot"></span><span data-i18n="nav_colores">Colores y patrones</span></button>
+    <button class="nav-btn" data-section="pureza"><span class="dot"></span><span data-i18n="nav_pureza">Cómo lograr color puro</span></button>
+    <button class="nav-btn" data-section="colas"><span class="dot"></span><span data-i18n="nav_colas">Tipos de cola</span></button>
+    <button class="nav-btn" data-section="cuerpo"><span class="dot"></span><span data-i18n="nav_cuerpo">Tipo de cuerpo</span></button>
+    <button class="nav-btn" data-section="galeria"><span class="dot"></span><span data-i18n="nav_galeria">Galería de campeones</span></button>
+    <button class="nav-btn" data-section="cria"><span class="dot"></span><span data-i18n="nav_cria">Cría y desove</span></button>
+    <button class="nav-btn" data-section="camino"><span class="dot"></span><span data-i18n="nav_camino">Camino del criador</span></button>
+    <button class="nav-btn" data-section="constructor"><span class="dot"></span><span data-i18n="nav_constructor">Arma tu ficha</span></button>
+    <button class="nav-btn" data-section="checklist"><span class="dot"></span><span data-i18n="nav_checklist">Test de pureza</span></button>
+    <button class="nav-btn" data-section="glosario"><span class="dot"></span><span data-i18n="nav_glosario">Glosario</span></button>
+    <button class="nav-btn" data-section="mercado"><span class="dot"></span><span data-i18n="nav_mercado">Noticias del mercado</span></button>
+    <button class="nav-btn" data-section="tiendas"><span class="dot"></span><span data-i18n="nav_tiendas">Dónde comprar</span></button>
+    <div class="sidebar-footer" data-i18n="footer">Guía de referencia para acuaristas · Betta splendens</div>
+  </aside>
+
+  <main>
+
+    <!-- INICIO -->
+    <section id="inicio" class="active">
+      <h1 class="page-title" data-i18n="title_inicio">Cómo reconocer todo en un Betta</h1>
+      <p class="lead" data-i18n="lead_inicio">Esta guía desglosa, punto por punto, cómo identificar el <b>color</b> real de un Betta (y no confundirlo con reflejos o defectos), qué hacer para que ese color se vea más <b>puro y saturado</b>, cómo distinguir los distintos <b>tipos de cola</b>, y cómo diferenciar el <b>cuerpo tradicional</b> del <b>Plakat</b> — incluyendo la escama <b>Dragón</b> (el efecto metálico/"holográfico" al que mucha gente llama <i>holofish</i>).</p>
+      <div class="lang-note" id="langScopeNote" style="display:none" data-i18n="lang_scope_note">La interfaz (menús, títulos, resúmenes y el asistente IA) está traducida. El contenido experto muy extenso (genética de cada color, cría paso a paso, glosario) sigue en español por ahora.</div>
+
+      <div class="grid cols-3">
+        <div class="card">
+          <h3 style="margin-top:0" data-i18n="card_colores_h">🎨 Colores</h3>
+          <p style="color:var(--text-dim);font-size:13.5px" data-i18n="card_colores_p">10 colores base + 8 patrones multicolor, con las señales visuales exactas para no confundirlos.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0" data-i18n="card_pureza_h">💧 Pureza del color</h3>
+          <p style="color:var(--text-dim);font-size:13.5px" data-i18n="card_pureza_p">Genética, agua, luz, alimentación y estrés: los 6 factores que aclaran u opacan el color.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0" data-i18n="card_cola_h">🪭 Cola y cuerpo</h3>
+          <p style="color:var(--text-dim);font-size:13.5px" data-i18n="card_cola_p">13 tipos de aleta caudal y la diferencia real entre Betta de aleta larga y Plakat.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0" data-i18n="card_cria_h">🐣 Cría y desove</h3>
+          <p style="color:var(--text-dim);font-size:13.5px" data-i18n="card_cria_p">El proceso completo desde el día 0 del desove hasta la adultez, en Betta y en Goldfish (Golfis).</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0" data-i18n="card_camino_h">🏆 Camino del criador</h3>
+          <p style="color:var(--text-dim);font-size:13.5px" data-i18n="card_camino_p">Qué distingue a un novato de un experimentado y de un criador premiado.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <b>Nota sobre "holofish":</b> no es un tipo de cuerpo aparte — es el nombre coloquial que muchos aficionados le dan a la <b>escama Dragón (Dragon Scale)</b>, una capa gruesa de guanina/iridóforos que cubre el borde de cada escama y da ese aspecto metálico, casi blindado y con reflejos. Puede aparecer tanto en un Betta de aleta larga como en un Plakat. Lo verás desarrollado en la sección de <b>Colores</b> y en <b>Tipo de cuerpo</b>.
+      </div>
+    </section>
+
+    <!-- COLORES -->
+    <section id="colores">
+      <h1 class="page-title" data-i18n="title_colores">Colores y patrones</h1>
+      <p class="lead" data-i18n="lead_colores">Toca cada tarjeta para desplegar cómo reconocer ese color, con qué se confunde y qué lo hace "impuro". Cambia de especie para ver el sistema de colores propio de cada una.</p>
+
+      <div class="species-toggle" id="colorSpeciesToggle">
+        <button data-species="betta" class="active">🐟 Betta</button>
+        <button data-species="goldfish">🐠 Goldfish (Golfis)</button>
+      </div>
+
+      <div id="colorBettaWrap">
+        <h2 style="font-size:18px;margin-bottom:10px">Colores base (sólidos)</h2>
+        <div class="grid cols-3" id="colorGridSolid"></div>
+
+        <h2 style="font-size:18px;margin:30px 0 10px">Patrones (distribución del color)</h2>
+        <div class="grid cols-3" id="colorGridPattern"></div>
+
+        <h2 style="font-size:18px;margin:30px 0 10px">Estructura de escama</h2>
+        <div class="grid cols-3" id="colorGridScale"></div>
+      </div>
+
+      <div id="colorGoldfishWrap" style="display:none">
+        <h2 style="font-size:18px;margin-bottom:10px">Colores del Goldfish</h2>
+        <div class="grid cols-3" id="colorGridSolidGF"></div>
+
+        <h2 style="font-size:18px;margin:30px 0 10px">Estructura de escama</h2>
+        <div class="grid cols-3" id="colorGridScaleGF"></div>
+      </div>
+    </section>
+
+    <!-- PUREZA -->
+    <section id="pureza">
+      <h1 class="page-title" data-i18n="title_pureza">Cómo lograr un color más puro</h1>
+      <p class="lead" data-i18n="lead_pureza">El color de un Betta no es fijo: depende de genética, agua, luz, alimento, edad y estrés. Despliega cada factor para ver qué hacer exactamente.</p>
+      <div id="purityAccordion"></div>
+    </section>
+
+    <!-- COLAS -->
+    <section id="colas">
+      <h1 class="page-title" data-i18n="title_colas">Tipos de cola y variedades</h1>
+      <p class="lead" data-i18n="lead_colas">Cada icono usa el color típico de ese ejemplar, para que aprendas a asociar la forma de la cola (o la variedad completa) con el color con el que más se ve en la práctica.</p>
+
+      <div class="species-toggle" id="tailSpeciesToggle">
+        <button data-species="betta" class="active">🐟 Betta — tipos de cola</button>
+        <button data-species="goldfish">🐠 Goldfish — variedades</button>
+      </div>
+
+      <div id="tailBettaWrap">
+        <p class="lead" style="margin-bottom:16px" data-i18n="lead_colas_betta">La forma del borde, el ángulo de apertura y la ramificación de los radios son las tres pistas para identificar cada tipo.</p>
+        <div class="grid cols-3" id="tailGrid"></div>
+      </div>
+
+      <div id="tailGoldfishWrap" style="display:none">
+        <p class="lead" style="margin-bottom:16px" data-i18n="lead_colas_goldfish">En Goldfish la "cola" no basta: hay que combinarla con la presencia de aleta dorsal y con la protuberancia de cabeza (capuchón/wen) u ojos, porque eso es lo que define cada variedad.</p>
+        <div class="grid cols-3" id="varietyGrid"></div>
+      </div>
+
+      <div class="quick-ask-bar">
+        <span class="qa-icon">🤖</span>
+        <input type="text" id="quickAskInput" data-i18n-placeholder="quick_ask_placeholder" placeholder="Pregunta de control: ¿cómo curo la podredumbre de aletas en un Corona?">
+        <button id="quickAskSend" data-i18n="quick_ask_send">Preguntar</button>
+      </div>
+    </section>
+
+    <!-- CUERPO -->
+    <section id="cuerpo">
+      <h1 class="page-title" data-i18n="title_cuerpo">Tipo de cuerpo: Betta tradicional vs. Plakat</h1>
+      <p class="lead" data-i18n="lead_cuerpo">Más allá de la cola, el cuerpo cambia de proporciones, robustez y comportamiento natatorio.</p>
+      <div class="compare">
+        <div class="card">
+          <h2>🐟 Betta tradicional (aleta larga)</h2>
+          <table>
+            <tr><td>Cuerpo</td><td>Más alargado y esbelto; se ve casi todo cubierto por el velo de las aletas.</td></tr>
+            <tr><td>Aletas</td><td>Dorsal, anal y caudal muy desarrolladas; en reposo cuelgan pesadas.</td></tr>
+            <tr><td>Natación</td><td>Lenta, ondulante; menor maniobrabilidad por el peso de la aleta.</td></tr>
+            <tr><td>Colas típicas</td><td>Veiltail, Delta, Super Delta, Halfmoon, Crowntail, Rosetail, Doubletail.</td></tr>
+            <tr><td>Uso</td><td>Exhibición/ornamental; el estándar que casi todos reconocen como "Betta de acuario".</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h2>⚡ Plakat (aleta corta)</h2>
+          <table>
+            <tr><td>Cuerpo</td><td>Corto, robusto y musculoso; se aprecia la forma real del torso, más parecido al pez salvaje.</td></tr>
+            <tr><td>Aletas</td><td>Cortas y redondeadas o en punta; no se arrastran ni se enganchan.</td></tr>
+            <tr><td>Natación</td><td>Rápida, ágil, con giros cerrados — herencia de su origen como pez de pelea.</td></tr>
+            <tr><td>Colas típicas</td><td>Plakat tradicional (PK) y Halfmoon Plakat (HMPK).</td></tr>
+            <tr><td>Uso</td><td>Más resistente y activo; buena opción para acuarios comunitarios controlados.</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="callout">
+        <b>¿Y el "holofish"?</b> La escama <b>Dragón</b> no reemplaza a ninguno de los dos cuerpos: se monta encima. Un Plakat puede tener escama Dragón (Plakat Dragón) y un Betta de aleta larga también (Halfmoon Dragón, por ejemplo). Reconócela porque las escamas se ven gruesas, casi nacaradas/metálicas, con un borde blanco o plateado marcado que a veces tapa parcialmente el color base — por eso mucha gente la llama "holográfica".
+      </div>
+    </section>
+
+    <!-- GALERIA DE CAMPEONES -->
+    <section id="galeria">
+      <h1 class="page-title" data-i18n="title_galeria">Galería de campeones</h1>
+      <p class="lead" data-i18n="lead_galeria">Combinaciones de color + cola (o color + variedad) que definen a los ejemplares más reconocibles de cada especie — el contraste directo entre "cómo se ve" un tipo de cola y "de qué color" suele venir acompañado.</p>
+
+      <div class="species-toggle" id="gallerySpeciesToggle">
+        <button data-species="betta" class="active">🐟 Betta</button>
+        <button data-species="goldfish">🐠 Goldfish (Golfis)</button>
+      </div>
+
+      <div class="grid cols-3" id="galleryGrid"></div>
+    </section>
+
+    <!-- CRIA Y DESOVE -->
+    <section id="cria">
+      <h1 class="page-title" data-i18n="title_cria">Cría y desove: del día 0 a la adultez</h1>
+      <p class="lead" data-i18n="lead_cria">El proceso completo de reproducción, paso a paso, para dos especies muy distintas: el <b>Betta</b> (fecundación asistida y cuidado paterno) y el <b>Goldfish / Golfis</b> (fecundación externa y ciclo estacional). Cambia de pestaña para ver cada etapa en la especie que te interesa.</p>
+
+      <div class="species-toggle" id="speciesToggle">
+        <button data-species="betta" class="active">🐟 Betta</button>
+        <button data-species="goldfish">🐠 Goldfish (Golfis)</button>
+      </div>
+
+      <div id="breedingAccordion"></div>
+
+      <h2 style="font-size:18px;margin:34px 0 10px">Betta vs. Goldfish: comparación rápida</h2>
+      <div class="card table-card">
+        <table>
+          <tr><th>Aspecto</th><th>Betta</th><th>Goldfish (Golfis)</th></tr>
+          <tr><td>Fecundación</td><td>Interna asistida, en el "abrazo nupcial"</td><td>Externa, dispersa entre plantas</td></tr>
+          <tr><td>Disparador del desove</td><td>Calor estable (26-28°C) + nido de burbujas</td><td>Ciclo frío → calor (estacional)</td></tr>
+          <tr><td>Cuidado parental</td><td>El macho cuida el nido</td><td>Ninguno — se retiran ambos padres</td></tr>
+          <tr><td>Incubación</td><td>24-36 horas</td><td>4-7 días</td></tr>
+          <tr><td>Nado libre</td><td>Día 3-4</td><td>Día 4-5</td></tr>
+          <tr><td>Temperatura de cría</td><td>26-28°C constante</td><td>18-23°C tras frío simulado (10-14°C)</td></tr>
+          <tr><td>Huevos por desove</td><td>100 a 500</td><td>500 a 3000+</td></tr>
+          <tr><td>Crías: manejo de espacio</td><td>Separar por tamaño y "jarrear" a los machos adultos</td><td>Pueden crecer juntas en grupo grande</td></tr>
+          <tr><td>Madurez sexual</td><td>4-6 meses</td><td>1-2 años</td></tr>
+          <tr><td>Combinar varias camadas</td><td>Solo si son de la misma edad exacta</td><td>Más tolerable, práctica común hasta 1-2 semanas de diferencia</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- CAMINO DEL CRIADOR -->
+    <section id="camino">
+      <h1 class="page-title" data-i18n="title_camino">Camino del criador: de novato a premiado</h1>
+      <p class="lead" data-i18n="lead_camino">Qué necesita saber y practicar cada nivel, y qué hacer exactamente para subir de uno al siguiente.</p>
+      <div id="stagesBox"></div>
+      <h2 style="font-size:18px;margin:30px 0 10px" data-i18n="camino_subhead">Cómo pasar de novato a experimentado</h2>
+      <div class="card">
+        <ul id="levelUpList" style="margin:0;padding-left:18px;color:var(--text-dim);font-size:13.5px"></ul>
+      </div>
+    </section>
+
+    <!-- CONSTRUCTOR -->
+    <section id="constructor">
+      <h1 class="page-title" data-i18n="title_constructor">Arma tu ficha</h1>
+      <p class="lead" data-i18n="lead_constructor">Combina color, escama y cola (o variedad) para generar una ficha descriptiva y una vista previa esquemática al instante.</p>
+
+      <div class="species-toggle" id="builderSpeciesToggle">
+        <button data-species="betta" class="active">🐟 Betta</button>
+        <button data-species="goldfish">🐠 Goldfish (Golfis)</button>
+      </div>
+
+      <div class="builder">
+        <div>
+          <div class="builder-species-fields active" id="builderBettaFields">
+            <div class="field">
+              <label data-i18n="field_color">Color base</label>
+              <select id="selColor"></select>
+            </div>
+            <div class="field">
+              <label data-i18n="field_pattern">Patrón</label>
+              <select id="selPattern"></select>
+            </div>
+            <div class="field">
+              <label data-i18n="field_scale">Escama</label>
+              <select id="selScale"></select>
+            </div>
+            <div class="field">
+              <label data-i18n="field_tail">Tipo de cola</label>
+              <select id="selTail"></select>
+            </div>
+            <div class="field">
+              <label data-i18n="field_body">Tipo de cuerpo</label>
+              <select id="selBody"></select>
+            </div>
+          </div>
+          <div class="builder-species-fields" id="builderGoldfishFields">
+            <div class="field">
+              <label data-i18n="field_color">Color base</label>
+              <select id="selColorGF"></select>
+            </div>
+            <div class="field">
+              <label data-i18n="field_scale">Escama</label>
+              <select id="selScaleGF"></select>
+            </div>
+            <div class="field">
+              <label data-i18n="field_variety">Variedad (cola + cabeza + cuerpo)</label>
+              <select id="selVarietyGF"></select>
+            </div>
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <div class="preview-stage">
+            <svg id="previewSvg" viewBox="0 0 300 180" style="width:88%;height:88%;"></svg>
+          </div>
+          <div class="preview-summary card">
+            <h3 id="previewTitle">—</h3>
+            <p id="previewText"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section id="checklist">
+      <h1 class="page-title" data-i18n="title_checklist">Test rápido de pureza del color</h1>
+      <p class="lead" data-i18n="lead_checklist">Marca lo que observas en tu pez. Es una guía orientativa, no un dictamen de concurso.</p>
+      <div class="checklist" id="checklistBox"></div>
+      <div class="score-meter"><div class="fill" id="scoreFill"></div></div>
+      <div class="score-box" id="scoreText">Marca al menos una casilla para ver tu puntaje.</div>
+    </section>
+
+    <!-- GLOSARIO -->
+    <section id="glosario">
+      <h1 class="page-title" data-i18n="title_glosario">Glosario</h1>
+      <input class="search-box" id="glossarySearch" data-i18n-placeholder="glosario_placeholder" placeholder="Buscar término (ej. iridóforo, transposón, ct gene)...">
+      <div id="glossaryList"></div>
+    </section>
+
+    <!-- MERCADO -->
+    <section id="mercado">
+      <h1 class="page-title" data-i18n="title_mercado">Noticias del mercado y actualización automática</h1>
+      <p class="lead" data-i18n="lead_mercado">Cómo mantener esta guía "al día" cada semana sin escribir todo a mano, usando fuentes reales del sector en vez de contenido inventado.</p>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <h3 style="margin-top:0" data-i18n="mercado_rss_h">🔄 Lector de feeds RSS</h3>
+          <p style="color:var(--text-dim);font-size:13.5px" data-i18n="mercado_rss_p">Suscribe la web a los RSS de revistas y foros de acuariofilia reconocidos (por ejemplo, publicaciones como Aqualog en Alemania) y muestra automáticamente los últimos titulares relacionados con Betta y Goldfish en una sección "Novedades".</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0" data-i18n="mercado_automation_h">⚙️ Automatización sin código</h3>
+          <p style="color:var(--text-dim);font-size:13.5px" data-i18n="mercado_automation_p">Herramientas como Zapier o Make pueden vigilar esos feeds/redes sociales y, cuando aparezca contenido nuevo sobre Betta o Goldfish, publicarlo automáticamente (extracto + imagen si el feed la incluye) en esta sección, sin que tengas que copiarlo a mano.</p>
+        </div>
+      </div>
+
+      <div class="lang-note" data-i18n="mercado_disclaimer">Importante: antes de automatizar, revisa los términos de uso de cada fuente (muchos medios no permiten republicar fotos o textos completos sin permiso) — lo seguro es mostrar solo titular + enlace a la fuente original, no el contenido completo.</div>
+    </section>
+
+    <!-- TIENDAS -->
+    <section id="tiendas">
+      <h1 class="page-title" data-i18n="title_tiendas">Dónde comprar ejemplares de calidad</h1>
+      <p class="lead" data-i18n="lead_tiendas">Tiendas y mayoristas reales en España y Europa especializados en líneas de selección, no en peces "de bote de plástico". Lista verificada — algunos nombres que circulan en internet bajo otros alias no existen tal cual, ver nota al final.</p>
+
+      <h2 style="font-size:18px;margin-bottom:10px" data-i18n="tiendas_es_h">🇪🇸 España</h2>
+      <div class="grid cols-3">
+        <div class="card shop-card">
+          <div class="shop-loc">Alcorcón / Madrid</div>
+          <h3>Pzes</h3>
+          <p data-i18n="shop_pzes">Importación de Betta de selección (Show Bettas) con fotografía real del ejemplar antes de comprar; tienda física y online.</p>
+          <span class="verify-tag" data-i18n="verified_tag">✓ Verificado (búsqueda web)</span>
+        </div>
+        <div class="card shop-card">
+          <div class="shop-loc">Móstoles / Madrid</div>
+          <h3>Bettarea</h3>
+          <p data-i18n="shop_bettarea">Especialistas en Betta con más de 30 años en mantenimiento y cría selectiva, tienda física y online.</p>
+          <span class="verify-tag" data-i18n="verified_tag">✓ Verificado (búsqueda web)</span>
+        </div>
+        <div class="card shop-card">
+          <div class="shop-loc">Valencia</div>
+          <h3>Nascapers</h3>
+          <p data-i18n="shop_nascapers">Tienda de aquascaping y peces de agua dulce, incluye Betta y variedades de acuario plantado; conviene revisar reseñas recientes antes de comprar.</p>
+          <span class="verify-tag" data-i18n="verified_tag">✓ Verificado (búsqueda web)</span>
+        </div>
+        <div class="card shop-card">
+          <div class="shop-loc">Barcelona</div>
+          <h3>Meridiana Aquarium</h3>
+          <p data-i18n="shop_meridiana">Importación casi diaria de peces de agua dulce y marina, más de 30 años de trayectoria en Barcelona.</p>
+          <span class="verify-tag" data-i18n="verified_tag">✓ Verificado (búsqueda web)</span>
+        </div>
+      </div>
+
+      <h2 style="font-size:18px;margin:30px 0 10px" data-i18n="tiendas_eu_h">🇪🇺 Europa</h2>
+      <div class="grid cols-3">
+        <div class="card shop-card">
+          <div class="shop-loc">Países Bajos</div>
+          <h3>Ruinemans Aquarium Group</h3>
+          <p data-i18n="shop_ruinemans">Uno de los mayores mayoristas de peces ornamentales del mundo desde 1955. <b>Solo vende a tiendas (B2B), no a particulares</b> — útil como referencia de qué variedades están entrando al mercado europeo, no como tienda directa.</p>
+          <span class="verify-tag" data-i18n="verified_tag">✓ Verificado (búsqueda web)</span>
+        </div>
+        <div class="card shop-card">
+          <div class="shop-loc">Alemania</div>
+          <h3>JansKampffischShop</h3>
+          <p data-i18n="shop_jans">Tienda especializada en Betta ("Kampffisch") con importaciones periódicas y recogida en tienda o envío.</p>
+          <span class="verify-tag" data-i18n="verified_tag">✓ Verificado (búsqueda web)</span>
+        </div>
+        <div class="card shop-card">
+          <div class="shop-loc">Alemania</div>
+          <h3>Garnelio</h3>
+          <p data-i18n="shop_garnelio">Tienda online con amplio catálogo de Betta splendens de distintas variedades, además de otros invertebrados y peces.</p>
+          <span class="verify-tag" data-i18n="verified_tag">✓ Verificado (búsqueda web)</span>
+        </div>
+      </div>
+
+      <div class="lang-note" data-i18n="tiendas_disclaimer">Nota de verificación: "Bettas.es", "L'Aquarium (Barcelona) como tienda" y "Euregio Goldfish" no se pudieron confirmar como negocios reales con esos nombres exactos en una búsqueda web (L'Aquàrium de Barcelona corresponde en realidad al acuario público/turístico, no a una tienda). Se reemplazaron por alternativas verificadas equivalentes. Revisa siempre horarios, stock y condiciones de envío de animales vivos directamente con cada tienda antes de comprar.</div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ASISTENTE IA -->
+<button class="chat-fab" id="chatFab" aria-label="Abrir asistente">💬</button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <span class="dot-live"></span>
+    <div>
+      <div class="chat-head-title" data-i18n="chat_title">Asistente Acuícola IA</div>
+      <div class="chat-head-sub" data-i18n="chat_sub">Respuestas simuladas · base de conocimiento propia</div>
+    </div>
+    <button class="chat-close" id="chatClose" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chatInput" data-i18n-placeholder="chat_placeholder" placeholder="Escribe tu pregunta de control...">
+    <button class="chat-send" id="chatSend" aria-label="Enviar">➤</button>
+  </div>
+</div>
+
+<!-- PANEL DE NOVEDADES SEMANALES -->
+<div class="news-panel" id="newsPanel">
+  <div class="news-head"><span class="dot-live"></span><span data-i18n="news_title">Novedades del mercado europeo</span></div>
+  <div class="news-list" id="newsList"></div>
+  <div class="news-foot" data-i18n="news_foot">Ejemplo ilustrativo — pendiente de conectar a un feed RSS real (ver sección "Noticias del mercado").</div>
+</div>
+
+<script>
+/* ============ DATA ============ */
+const translations = {
+  es: {
+    brand_title:"Guía del Betta", brand_sub:"Color · Cola · Cuerpo",
+    footer:"Guía de referencia para acuaristas · Betta splendens",
+    nav_inicio:"Inicio", nav_colores:"Colores y patrones", nav_pureza:"Cómo lograr color puro",
+    nav_colas:"Tipos de cola", nav_cuerpo:"Tipo de cuerpo", nav_galeria:"Galería de campeones",
+    nav_cria:"Cría y desove", nav_camino:"Camino del criador", nav_constructor:"Arma tu ficha",
+    nav_checklist:"Test de pureza", nav_glosario:"Glosario", nav_mercado:"Noticias del mercado", nav_tiendas:"Dónde comprar",
+    title_inicio:"Cómo reconocer todo en un Betta",
+    lead_inicio:'Esta guía desglosa, punto por punto, cómo identificar el <b>color</b> real de un Betta (y no confundirlo con reflejos o defectos), qué hacer para que ese color se vea más <b>puro y saturado</b>, cómo distinguir los distintos <b>tipos de cola</b>, y cómo diferenciar el <b>cuerpo tradicional</b> del <b>Plakat</b> — incluyendo la escama <b>Dragón</b> (el efecto metálico/"holográfico" al que mucha gente llama <i>holofish</i>).',
+    lang_scope_note:'La interfaz (menús, títulos, resúmenes y el asistente IA) está traducida. El contenido experto muy extenso (genética de cada color, cría paso a paso, glosario) sigue en español por ahora.',
+    card_colores_h:"🎨 Colores", card_colores_p:"10 colores base + 8 patrones multicolor, con las señales visuales exactas para no confundirlos.",
+    card_pureza_h:"💧 Pureza del color", card_pureza_p:"Genética, agua, luz, alimentación y estrés: los 6 factores que aclaran u opacan el color.",
+    card_cola_h:"🪭 Cola y cuerpo", card_cola_p:"13 tipos de aleta caudal y la diferencia real entre Betta de aleta larga y Plakat.",
+    card_cria_h:"🐣 Cría y desove", card_cria_p:"El proceso completo desde el día 0 del desove hasta la adultez, en Betta y en Goldfish (Golfis).",
+    card_camino_h:"🏆 Camino del criador", card_camino_p:"Qué distingue a un novato de un experimentado y de un criador premiado.",
+    title_colores:"Colores y patrones", lead_colores:'Toca cada tarjeta para desplegar cómo reconocer ese color, con qué se confunde y qué lo hace "impuro". Cambia de especie para ver el sistema de colores propio de cada una.',
+    title_pureza:"Cómo lograr un color más puro", lead_pureza:"El color de un Betta no es fijo: depende de genética, agua, luz, alimento, edad y estrés. Despliega cada factor para ver qué hacer exactamente.",
+    title_colas:"Tipos de cola y variedades", lead_colas:"Cada icono usa el color típico de ese ejemplar, para que aprendas a asociar la forma de la cola (o la variedad completa) con el color con el que más se ve en la práctica.",
+    lead_colas_betta:"La forma del borde, el ángulo de apertura y la ramificación de los radios son las tres pistas para identificar cada tipo.",
+    lead_colas_goldfish:'En Goldfish la "cola" no basta: hay que combinarla con la presencia de aleta dorsal y con la protuberancia de cabeza (capuchón/wen) u ojos, porque eso es lo que define cada variedad.',
+    title_cuerpo:"Tipo de cuerpo: Betta tradicional vs. Plakat", lead_cuerpo:"Más allá de la cola, el cuerpo cambia de proporciones, robustez y comportamiento natatorio.",
+    title_galeria:"Galería de campeones", lead_galeria:'Combinaciones de color + cola (o color + variedad) que definen a los ejemplares más reconocibles de cada especie — el contraste directo entre "cómo se ve" un tipo de cola y "de qué color" suele venir acompañado.',
+    title_cria:"Cría y desove: del día 0 a la adultez", lead_cria:"El proceso completo de reproducción, paso a paso, para dos especies muy distintas: el <b>Betta</b> (fecundación asistida y cuidado paterno) y el <b>Goldfish / Golfis</b> (fecundación externa y ciclo estacional). Cambia de pestaña para ver cada etapa en la especie que te interesa.",
+    title_camino:"Camino del criador: de novato a premiado", lead_camino:"Qué necesita saber y practicar cada nivel, y qué hacer exactamente para subir de uno al siguiente.", camino_subhead:"Cómo pasar de novato a experimentado",
+    title_constructor:"Arma tu ficha", lead_constructor:"Combina color, escama y cola (o variedad) para generar una ficha descriptiva y una vista previa esquemática al instante.",
+    field_color:"Color base", field_pattern:"Patrón", field_scale:"Escama", field_tail:"Tipo de cola", field_body:"Tipo de cuerpo", field_variety:"Variedad (cola + cabeza + cuerpo)",
+    title_checklist:"Test rápido de pureza del color", lead_checklist:"Marca lo que observas en tu pez. Es una guía orientativa, no un dictamen de concurso.",
+    title_glosario:"Glosario", glosario_placeholder:"Buscar término (ej. iridóforo, transposón, ct gene)...",
+    title_mercado:"Noticias del mercado y actualización automática",
+    lead_mercado:'Cómo mantener esta guía "al día" cada semana sin escribir todo a mano, usando fuentes reales del sector en vez de contenido inventado.',
+    mercado_rss_h:"🔄 Lector de feeds RSS", mercado_rss_p:'Suscribe la web a los RSS de revistas y foros de acuariofilia reconocidos (por ejemplo, publicaciones como Aqualog en Alemania) y muestra automáticamente los últimos titulares relacionados con Betta y Goldfish en una sección "Novedades".',
+    mercado_automation_h:"⚙️ Automatización sin código", mercado_automation_p:"Herramientas como Zapier o Make pueden vigilar esos feeds/redes sociales y, cuando aparezca contenido nuevo sobre Betta o Goldfish, publicarlo automáticamente (extracto + imagen si el feed la incluye) en esta sección, sin que tengas que copiarlo a mano.",
+    mercado_disclaimer:"Importante: antes de automatizar, revisa los términos de uso de cada fuente (muchos medios no permiten republicar fotos o textos completos sin permiso) — lo seguro es mostrar solo titular + enlace a la fuente original, no el contenido completo.",
+    title_tiendas:"Dónde comprar ejemplares de calidad",
+    lead_tiendas:'Tiendas y mayoristas reales en España y Europa especializados en líneas de selección, no en peces "de bote de plástico". Lista verificada — algunos nombres que circulan en internet bajo otros alias no existen tal cual, ver nota al final.',
+    tiendas_es_h:"🇪🇸 España", tiendas_eu_h:"🇪🇺 Europa", verified_tag:"✓ Verificado (búsqueda web)",
+    shop_pzes:"Importación de Betta de selección (Show Bettas) con fotografía real del ejemplar antes de comprar; tienda física y online.",
+    shop_bettarea:"Especialistas en Betta con más de 30 años en mantenimiento y cría selectiva, tienda física y online.",
+    shop_nascapers:"Tienda de aquascaping y peces de agua dulce, incluye Betta y variedades de acuario plantado; conviene revisar reseñas recientes antes de comprar.",
+    shop_meridiana:"Importación casi diaria de peces de agua dulce y marina, más de 30 años de trayectoria en Barcelona.",
+    shop_ruinemans:"Uno de los mayores mayoristas de peces ornamentales del mundo desde 1955. <b>Solo vende a tiendas (B2B), no a particulares</b> — útil como referencia de qué variedades están entrando al mercado europeo, no como tienda directa.",
+    shop_jans:'Tienda especializada en Betta ("Kampffisch") con importaciones periódicas y recogida en tienda o envío.',
+    shop_garnelio:"Tienda online con amplio catálogo de Betta splendens de distintas variedades, además de otros invertebrados y peces.",
+    tiendas_disclaimer:'Nota de verificación: "Bettas.es", "L\'Aquarium (Barcelona) como tienda" y "Euregio Goldfish" no se pudieron confirmar como negocios reales con esos nombres exactos en una búsqueda web (L\'Aquàrium de Barcelona corresponde en realidad al acuario público/turístico, no a una tienda). Se reemplazaron por alternativas verificadas equivalentes. Revisa siempre horarios, stock y condiciones de envío de animales vivos directamente con cada tienda antes de comprar.',
+    chat_title:"Asistente Acuícola IA", chat_sub:"Respuestas simuladas · base de conocimiento propia", chat_placeholder:"Escribe tu pregunta de control...",
+    chat_greeting:"¡Hola! Pregúntame sobre colores, colas, cría o cuidados de Betta y Goldfish. (Respuestas simuladas con una base de conocimiento propia, no una llamada en vivo a un modelo externo.)",
+    chat_typing:"Escribiendo…", chat_fallback:"Buena pregunta. Todavía no tengo una respuesta preparada para eso exactamente — prueba a preguntar sobre podredumbre de aletas, pH, temperatura, Crowntail o Halfmoon, o revisa las secciones de Pureza y Cría de la guía.",
+    checklist_items:[
+      "El color cubre el cuerpo y las aletas de forma pareja, sin zonas descoloridas.",
+      "No hay rayas de estrés (bandas oscuras horizontales) visibles.",
+      "El color llega hasta el borde de la aleta sin aclararse ni difuminarse.",
+      "No se transparenta la piel dejando ver órganos o tono rosado (a menos que sea Cellophane).",
+      "Bajo luz directa, el color no cambia hacia un tono no deseado (ej. rojo que se ve naranja).",
+      "No hay manchas negras aisladas dentro de un color sólido (indicio de mezcla con Melano).",
+      "El agua del acuario está limpia y con parámetros estables desde hace al menos 2 semanas.",
+      "El pez tiene más de 4 meses (color ya desarrollado, no juvenil)."
+    ],
+    score_hint:"Marca al menos una casilla para ver tu puntaje.",
+    score_low:"Puntaje {pct}%: hay varias señales de color impuro o estrés — revisa agua, dieta y descanso del pez.",
+    score_mid:"Puntaje {pct}%: color razonablemente puro, con margen de mejora en algunos factores.",
+    score_high:"Puntaje {pct}%: excelente expresión de color — condiciones y genética parecen estar bien alineadas.",
+    glosario_no_results:"Sin resultados.",
+    quick_ask_placeholder:"Pregunta de control: ¿cómo curo la podredumbre de aletas en un Corona?",
+    quick_ask_send:"Preguntar", news_title:"Novedades del mercado europeo",
+    news_foot:'Ejemplo ilustrativo — pendiente de conectar a un feed RSS real (ver sección "Noticias del mercado").',
+  },
+  en: {
+    brand_title:"Betta Guide", brand_sub:"Color · Tail · Body",
+    footer:"Reference guide for aquarists · Betta splendens",
+    nav_inicio:"Home", nav_colores:"Colors & patterns", nav_pureza:"How to get purer color",
+    nav_colas:"Tail types", nav_cuerpo:"Body type", nav_galeria:"Champion gallery",
+    nav_cria:"Breeding & spawning", nav_camino:"Breeder's path", nav_constructor:"Build your fish",
+    nav_checklist:"Purity test", nav_glosario:"Glossary", nav_mercado:"Market news", nav_tiendas:"Where to buy",
+    title_inicio:"How to recognize everything about a Betta",
+    lead_inicio:"This guide breaks down, point by point, how to identify the real <b>color</b> of a Betta (without confusing it with reflections or flaws), what to do to make that color look more <b>pure and saturated</b>, how to tell the different <b>tail types</b> apart, and how to tell a <b>traditional body</b> from a <b>Plakat</b> — including <b>Dragon scale</b> (the metallic/\"holographic\" effect many people call <i>holofish</i>).",
+    lang_scope_note:"The interface (menus, titles, summaries and the AI assistant) is translated. The very long expert content (genetics of each color, step-by-step breeding, glossary) is still Spanish-only for now.",
+    card_colores_h:"🎨 Colors", card_colores_p:"10 base colors + 8 multicolor patterns, with the exact visual cues to tell them apart.",
+    card_pureza_h:"💧 Color purity", card_pureza_p:"Genetics, water, light, diet and stress: the 6 factors that brighten or dull the color.",
+    card_cola_h:"🪭 Tail & body", card_cola_p:"13 caudal fin types and the real difference between long-fin Betta and Plakat.",
+    card_cria_h:"🐣 Breeding & spawning", card_cria_p:"The full process from day 0 of spawning to adulthood, for Betta and Goldfish.",
+    card_camino_h:"🏆 Breeder's path", card_camino_p:"What separates a beginner from an experienced and an award-winning breeder.",
+    title_colores:"Colors & patterns", lead_colores:'Tap each card to see how to recognize that color, what it\'s confused with, and what makes it "impure". Switch species to see each one\'s own color system.',
+    title_pureza:"How to get purer color", lead_pureza:"A Betta's color isn't fixed: it depends on genetics, water, light, food, age and stress. Expand each factor to see exactly what to do.",
+    title_colas:"Tail types & varieties", lead_colas:"Each icon uses that specimen's typical color, so you learn to associate the tail shape (or whole variety) with the color it's most often seen with.",
+    lead_colas_betta:"Edge shape, opening angle and ray branching are the three clues to identify each type.",
+    lead_colas_goldfish:'In Goldfish the "tail" alone isn\'t enough: it must be combined with the presence of a dorsal fin and with the head bump (wen) or eye type, since that\'s what defines each variety.',
+    title_cuerpo:"Body type: traditional Betta vs. Plakat", lead_cuerpo:"Beyond the tail, the body changes in proportions, sturdiness and swimming behavior.",
+    title_galeria:"Champion gallery", lead_galeria:'Color + tail (or color + variety) combos that define the most recognizable specimens of each species — the direct contrast between "what it looks like" and "what color it is" usually goes together.',
+    title_cria:"Breeding & spawning: from day 0 to adulthood", lead_cria:"The full breeding process, step by step, for two very different species: <b>Betta</b> (assisted fertilization, paternal care) and <b>Goldfish</b> (external fertilization, seasonal cycle). Switch tabs to see each stage for the species you're interested in.",
+    title_camino:"Breeder's path: from beginner to award-winning", lead_camino:"What each level needs to know and practice, and exactly what to do to move up to the next one.", camino_subhead:"How to go from beginner to experienced",
+    title_constructor:"Build your fish", lead_constructor:"Combine color, scale and tail (or variety) to generate a descriptive card and a live schematic preview instantly.",
+    field_color:"Base color", field_pattern:"Pattern", field_scale:"Scale", field_tail:"Tail type", field_body:"Body type", field_variety:"Variety (tail + head + body)",
+    title_checklist:"Quick color-purity test", lead_checklist:"Check what you observe on your fish. It's a rough guide, not a show judgment.",
+    title_glosario:"Glossary", glosario_placeholder:"Search a term (e.g. iridophore, transposon, ct gene)...",
+    title_mercado:"Market news & automatic updates",
+    lead_mercado:'How to keep this guide "up to date" every week without writing everything by hand, using real industry sources instead of made-up content.',
+    mercado_rss_h:"🔄 RSS feed reader", mercado_rss_p:"Subscribe the site to RSS feeds from recognized aquarium magazines and forums (for example, publications like Aqualog in Germany) and automatically show the latest Betta/Goldfish headlines in a \"News\" section.",
+    mercado_automation_h:"⚙️ No-code automation", mercado_automation_p:"Tools like Zapier or Make can watch those feeds/social accounts and, whenever new Betta or Goldfish content appears, publish it automatically (excerpt + image if the feed includes one) in this section, without you copying it by hand.",
+    mercado_disclaimer:"Important: before automating, check each source's terms of use (many outlets don't allow republishing full photos or text without permission) — the safe approach is to show only the headline + a link to the original source, not the full content.",
+    title_tiendas:"Where to buy quality specimens",
+    lead_tiendas:'Real shops and wholesalers in Spain and Europe specialized in show-quality lines, not "plastic cup" fish. Verified list — some names circulating online under other aliases don\'t exist as such, see the note at the end.',
+    tiendas_es_h:"🇪🇸 Spain", tiendas_eu_h:"🇪🇺 Europe", verified_tag:"✓ Verified (web search)",
+    shop_pzes:"Imports select (Show) Bettas with a real photo of the actual specimen before you buy; physical and online store.",
+    shop_bettarea:"Betta specialists with 30+ years in husbandry and selective breeding, physical and online store.",
+    shop_nascapers:"Aquascaping and freshwater fish store, includes Betta and planted-tank varieties; worth checking recent reviews before buying.",
+    shop_meridiana:"Near-daily imports of freshwater and marine fish, 30+ years of history in Barcelona.",
+    shop_ruinemans:"One of the world's largest ornamental fish wholesalers since 1955. <b>Sells to shops only (B2B), not to individuals</b> — useful as a reference for which varieties are entering the European market, not as a direct store.",
+    shop_jans:'Store specialized in Betta ("Kampffisch") with periodic imports and in-store pickup or shipping.',
+    shop_garnelio:"Online store with a wide catalog of Betta splendens varieties, plus other invertebrates and fish.",
+    tiendas_disclaimer:'Verification note: "Bettas.es", "L\'Aquarium (Barcelona) as a shop" and "Euregio Goldfish" could not be confirmed as real businesses under those exact names in a web search (L\'Aquàrium de Barcelona is actually the public aquarium/tourist attraction, not a shop). They were replaced with verified equivalents. Always check hours, stock and live-animal shipping conditions directly with each shop before buying.',
+    chat_title:"AI Aquatics Assistant", chat_sub:"Simulated answers · own knowledge base", chat_placeholder:"Type your control question...",
+    chat_greeting:"Hi! Ask me about Betta/Goldfish colors, tails, breeding or care. (Simulated answers from a built-in knowledge base, not a live call to an external model.)",
+    chat_typing:"Typing…", chat_fallback:"Good question. I don't have a ready answer for that exact one yet — try asking about fin rot, pH, temperature, Crowntail or Halfmoon, or check the Purity and Breeding sections of the guide.",
+    checklist_items:[
+      "Color evenly covers body and fins, with no faded patches.",
+      "No stress bars (dark horizontal bands) visible.",
+      "Color reaches the fin edge without fading or blurring.",
+      "Skin isn't see-through revealing organs or a pinkish tone (unless it's Cellophane).",
+      "Under direct light, the color doesn't shift to an unwanted tone (e.g. red looking orange).",
+      "No isolated black spots inside a solid color (a sign of mixing with Melano).",
+      "Tank water is clean and stable for at least 2 weeks.",
+      "The fish is older than 4 months (color already developed, not juvenile)."
+    ],
+    score_hint:"Check at least one box to see your score.",
+    score_low:"Score {pct}%: several signs of impure color or stress — check water, diet and the fish's rest.",
+    score_mid:"Score {pct}%: reasonably pure color, with room to improve some factors.",
+    score_high:"Score {pct}%: excellent color expression — conditions and genetics look well aligned.",
+    glosario_no_results:"No results.",
+    quick_ask_placeholder:"Control question: how do I cure fin rot on a Crowntail?",
+    quick_ask_send:"Ask", news_title:"European market news",
+    news_foot:'Illustrative example — pending connection to a real RSS feed (see the "Market news" section).',
+  },
+  ru: {
+    brand_title:"Гид по Бетте", brand_sub:"Цвет · Хвост · Тело",
+    footer:"Справочник для аквариумистов · Betta splendens",
+    nav_inicio:"Главная", nav_colores:"Окрасы и узоры", nav_pureza:"Как получить чистый цвет",
+    nav_colas:"Типы хвоста", nav_cuerpo:"Тип тела", nav_galeria:"Галерея чемпионов",
+    nav_cria:"Разведение и нерест", nav_camino:"Путь заводчика", nav_constructor:"Собери своего петушка",
+    nav_checklist:"Тест на чистоту", nav_glosario:"Глоссарий", nav_mercado:"Новости рынка", nav_tiendas:"Где купить",
+    title_inicio:"Как распознать всё о бетте",
+    lead_inicio:"Этот гид разбирает по пунктам, как определить настоящий <b>цвет</b> бетты (не путая его с бликами или дефектами), что сделать, чтобы цвет выглядел более <b>чистым и насыщенным</b>, как отличать друг от друга <b>типы хвоста</b>, и как отличить <b>традиционное тело</b> от <b>плакат</b> — включая чешую <b>Дракон</b> (металлический/«голографический» эффект, который многие называют <i>holofish</i>).",
+    lang_scope_note:"Интерфейс (меню, заголовки, сводки и ИИ-ассистент) переведён. Очень объёмный экспертный контент (генетика каждого окраса, пошаговое разведение, глоссарий) пока доступен только на испанском.",
+    card_colores_h:"🎨 Окрасы", card_colores_p:"10 базовых окрасов + 8 многоцветных узоров с точными визуальными признаками, чтобы их не путать.",
+    card_pureza_h:"💧 Чистота окраса", card_pureza_p:"Генетика, вода, свет, питание и стресс: 6 факторов, которые делают цвет ярче или тусклее.",
+    card_cola_h:"🪭 Хвост и тело", card_cola_p:"13 типов хвостового плавника и реальная разница между длиннохвостой Беттой и Плакат.",
+    card_cria_h:"🐣 Разведение и нерест", card_cria_p:"Полный процесс от нулевого дня нереста до взрослой особи — у Бетты и у Золотой рыбки.",
+    card_camino_h:"🏆 Путь заводчика", card_camino_p:"Чем новичок отличается от опытного заводчика и от чемпиона выставок.",
+    title_colores:"Окрасы и узоры", lead_colores:'Нажми на карточку, чтобы увидеть, как распознать этот окрас, с чем его путают и что делает его «нечистым». Переключи вид, чтобы увидеть систему окрасов каждого из них.',
+    title_pureza:"Как получить более чистый окрас", lead_pureza:"Окрас бетты не постоянен: он зависит от генетики, воды, света, корма, возраста и стресса. Раскрой каждый фактор, чтобы увидеть, что делать конкретно.",
+    title_colas:"Типы хвоста и разновидности", lead_colas:"Каждая иконка использует типичный цвет этого экземпляра, чтобы ты научился связывать форму хвоста (или всю разновидность) с тем цветом, с которым она чаще всего встречается.",
+    lead_colas_betta:"Форма края, угол раскрытия и ветвление лучей — три подсказки для определения каждого типа.",
+    lead_colas_goldfish:"У золотых рыбок одного «хвоста» недостаточно: его нужно сочетать с наличием спинного плавника и с наростом на голове (вен) или типом глаз, ведь именно это определяет каждую разновидность.",
+    title_cuerpo:"Тип тела: традиционная Бетта против Плакат", lead_cuerpo:"Помимо хвоста, тело меняется по пропорциям, крепости и манере плавания.",
+    title_galeria:"Галерея чемпионов", lead_galeria:"Сочетания цвет + хвост (или цвет + разновидность), которые определяют самых узнаваемых представителей каждого вида.",
+    title_cria:"Разведение и нерест: от нулевого дня до взрослой особи", lead_cria:"Полный процесс разведения, шаг за шагом, для двух очень разных видов: <b>Бетта</b> (ассистированное оплодотворение, отцовская забота) и <b>Золотая рыбка</b> (внешнее оплодотворение, сезонный цикл). Переключай вкладки, чтобы увидеть каждый этап у интересующего вида.",
+    title_camino:"Путь заводчика: от новичка до призёра", lead_camino:"Что нужно знать и practicoвать на каждом уровне и что именно делать, чтобы перейти на следующий.", camino_subhead:"Как перейти от новичка к опытному заводчику",
+    title_constructor:"Собери своего петушка", lead_constructor:"Скомбинируй цвет, чешую и хвост (или разновидность), чтобы мгновенно получить описательную карточку и схематичный предпросмотр.",
+    field_color:"Основной цвет", field_pattern:"Узор", field_scale:"Чешуя", field_tail:"Тип хвоста", field_body:"Тип тела", field_variety:"Разновидность (хвост + голова + тело)",
+    title_checklist:"Быстрый тест на чистоту окраса", lead_checklist:"Отметь то, что видишь у своей рыбки. Это ориентировочный гид, а не решение судьи на выставке.",
+    title_glosario:"Глоссарий", glosario_placeholder:"Искать термин (напр. иридофор, транспозон, ct ген)...",
+    title_mercado:"Новости рынка и автоматическое обновление",
+    lead_mercado:"Как поддерживать этот гид «актуальным» каждую неделю, не переписывая всё вручную, используя реальные источники отрасли, а не выдуманный контент.",
+    mercado_rss_h:"🔄 Чтение RSS-лент", mercado_rss_p:"Подключи сайт к RSS-лентам признанных аквариумных журналов и форумов (например, изданий вроде Aqualog в Германии) и автоматически показывай последние новости о Бетте и золотых рыбках в разделе «Новости».",
+    mercado_automation_h:"⚙️ Автоматизация без кода", mercado_automation_p:"Инструменты вроде Zapier или Make могут отслеживать эти ленты/соцсети и при появлении нового контента о Бетте или золотых рыбках публиковать его автоматически (отрывок + фото, если есть в ленте) в этом разделе — без ручного копирования.",
+    mercado_disclaimer:"Важно: перед автоматизацией проверь условия использования каждого источника (многие издания не разрешают republicar полные фото или тексты без разрешения) — безопаснее показывать только заголовок и ссылку на оригинал, а не весь контент.",
+    title_tiendas:"Где купить качественных особей",
+    lead_tiendas:"Реальные магазины и оптовики в Испании и Европе, специализирующиеся на выставочных линиях, а не на рыбках «из пластикового стаканчика». Проверенный список — некоторые названия, встречающиеся в интернете под другими псевдонимами, на самом деле не существуют, см. примечание в конце.",
+    tiendas_es_h:"🇪🇸 Испания", tiendas_eu_h:"🇪🇺 Европа", verified_tag:"✓ Проверено (веб-поиск)",
+    shop_pzes:"Импорт селекционных бетт (Show Bettas) с реальным фото конкретной особи перед покупкой; офлайн- и онлайн-магазин.",
+    shop_bettarea:"Специалисты по бетте с 30+ летним опытом содержания и селекционного разведения, офлайн- и онлайн-магазин.",
+    shop_nascapers:"Магазин акваскейпинга и пресноводных рыб, включая бетту и разновидности для растительных аквариумов; перед покупкой стоит проверить свежие отзывы.",
+    shop_meridiana:"Почти ежедневный импорт пресноводных и морских рыб, более 30 лет истории в Барселоне.",
+    shop_ruinemans:"Один из крупнейших в мире оптовиков декоративных рыб с 1955 года. <b>Продаёт только магазинам (B2B), не частным лицам</b> — полезен как ориентир того, какие разновидности выходят на европейский рынок, но не как прямой магазин.",
+    shop_jans:"Магазин, специализирующийся на бетте («Kampffisch»), с периодическими поставками и самовывозом или доставкой.",
+    shop_garnelio:"Онлайн-магазин с широким каталогом разновидностей Betta splendens, а также других беспозвоночных и рыб.",
+    tiendas_disclaimer:'Примечание о проверке: «Bettas.es», «L\'Aquarium (Барселона) как магазин» и «Euregio Goldfish» не удалось подтвердить как реальные компании под этими точными названиями при веб-поиске (L\'Aquàrium de Barcelona на самом деле — публичный аквариум для посетителей, а не магазин). Они были заменены проверенными аналогами. Всегда уточняйте часы работы, наличие и условия доставки живых животных напрямую в каждом магазине перед покупкой.',
+    chat_title:"ИИ-ассистент по аквариумистике", chat_sub:"Смоделированные ответы · собственная база знаний", chat_placeholder:"Введите свой контрольный вопрос...",
+    chat_greeting:"Привет! Спроси меня об окрасах, хвостах, разведении или уходе за Беттой и золотыми рыбками. (Смоделированные ответы из встроенной базы знаний, а не живой вызов внешней модели.)",
+    chat_typing:"Печатает…", chat_fallback:"Хороший вопрос. У меня пока нет готового ответа именно на это — попробуй спросить про гниль плавников, pH, температуру, Crowntail или Halfmoon, либо загляни в разделы «Чистота» и «Разведение».",
+    checklist_items:[
+      "Цвет равномерно покрывает тело и плавники, без выцветших участков.",
+      "Нет полос стресса (тёмных горизонтальных полос).",
+      "Цвет доходит до края плавника, не бледнея и не размываясь.",
+      "Кожа не просвечивает так, что видны органы или розовый оттенок (если это не Cellophane).",
+      "При прямом свете цвет не смещается в нежелательный оттенок (напр. красный выглядит оранжевым).",
+      "Нет отдельных чёрных пятен внутри однотонного окраса (признак примеси Melano).",
+      "Вода в аквариуме чистая и стабильна минимум 2 недели.",
+      "Рыбке больше 4 месяцев (окрас уже сформирован, не молодь)."
+    ],
+    score_hint:"Отметь хотя бы одну галочку, чтобы увидеть результат.",
+    score_low:"Результат {pct}%: есть признаки нечистого окраса или стресса — проверь воду, питание и отдых рыбки.",
+    score_mid:"Результат {pct}%: относительно чистый окрас, есть куда улучшать некоторые факторы.",
+    score_high:"Результат {pct}%: отличное проявление окраса — условия и генетика выглядят хорошо согласованными.",
+    glosario_no_results:"Нет результатов.",
+    quick_ask_placeholder:"Контрольный вопрос: как вылечить гниль плавников у Corona?",
+    quick_ask_send:"Спросить", news_title:"Новости европейского рынка",
+    news_foot:"Иллюстративный пример — ожидает подключения к реальной RSS-ленте (см. раздел «Новости рынка»).",
+  }
+};
+
+let currentLang = "es";
+
+function t(key){
+  return (translations[currentLang] && translations[currentLang][key]) || (translations.es[key] || key);
+}
+
+const solidColors = [
+  {id:"rojo", name:"Rojo", hex:"#b3101a", tags:["Sólido","Dominante"],
+   recognize:["Rojo aterciopelado y opaco, sin brillo metálico, que cubre cuerpo y aletas por igual.","El color llega hasta el borde de la aleta sin aclararse ni difuminarse.","Bajo luz directa no debería verse anaranjado ni rosado."],
+   confuse:["Se confunde con Cobre (que sí brilla/metaliza) y con rojos 'lavados' por el gen mostaza que aclaran hacia naranja."],
+   purity:["Buscar líneas sin manchas negras (bleeding de melanina) en el borde de las aletas.","Evitar ejemplares con base pálida visible bajo el rojo (indica capa de rojo insuficiente)."]},
+  {id:"naranja", name:"Naranja", hex:"#e2701b", tags:["Sólido","Poco común"],
+   recognize:["Tono cálido entre el rojo y el amarillo, uniforme en todo el cuerpo.","No debe tener parches rojos ni amarillos — si los tiene, es un bicolor, no un naranja sólido."],
+   confuse:["Fácil de confundir con Mostaza Gas joven (que aún no oscureció el cuerpo) o con Cobre claro."],
+   purity:["El naranja puro es inestable genéticamente: se logra fijando líneas rojas con el gen amarillo recesivo en homocigosis."]},
+  {id:"amarillo", name:"Amarillo", hex:"#f3d13a", tags:["Sólido","Recesivo"],
+   recognize:["Amarillo limón a dorado parejo, sin tinte naranja ni verdoso.","Las aletas mantienen el mismo tono que el cuerpo, sin oscurecerse en las puntas."],
+   confuse:["Con luz cálida se puede confundir con Mostaza Gas (que tiene cuerpo oscuro y solo las aletas amarillas)."],
+   purity:["Es uno de los colores más difíciles de fijar puro: requiere el gen amarillo recesivo sin restos del gen rojo no-extendido, que tiende a 'ensuciar' el tono."]},
+  {id:"mostaza", name:"Mostaza Gas", hex:"#c9a227", tags:["Bicolor genético","Cuerpo oscuro"],
+   recognize:["Cuerpo negro/oscuro con aletas amarillas o anaranjadas — el contraste cuerpo/aleta es la clave.","Con la edad el cuerpo tiende a oscurecerse más."],
+   confuse:["Con Chocolate, pero el Chocolate tiene aletas más marrón-tostado, no amarillo brillante."],
+   purity:["Se busca máximo contraste: cuerpo lo más negro posible y aleta lo más amarilla posible, sin zonas grises intermedias."]},
+  {id:"azul-royal", name:"Azul Royal", hex:"#1c3fd6", tags:["Sólido","Iridiscente"],
+   recognize:["Azul intenso y brillante tipo 'joya', visible incluso con poca luz.","Es un color estructural (iridóforos), así que cambia levemente de tono según el ángulo de la luz — eso es normal."],
+   confuse:["Con Azul Acero, que es más pálido/grisáceo y con Verde, que comparte el mismo gen pero con capa de iridóforos más delgada."],
+   purity:["El azul puro no debe mostrar parches verdosos: eso indica mezcla con la variante verde del mismo gen (multi-gen)."]},
+  {id:"azul-acero", name:"Azul Acero", hex:"#5b7c99", tags:["Sólido","Iridiscente"],
+   recognize:["Azul grisáceo, más pálido y frío que el Royal; recuerda al color del acero pulido."],
+   confuse:["Con Royal Blue bajo luz tenue — hay que verlo con luz blanca directa para diferenciarlos."],
+   purity:["Se fija evitando cruces con Royal Blue, que tiende a 'oscurecer' la descendencia hacia un azul intermedio poco definido."]},
+  {id:"verde", name:"Verde / Turquesa", hex:"#1f9e7a", tags:["Sólido","Iridiscente"],
+   recognize:["Verde esmeralda a turquesa, con brillo metálico marcado, más notorio en la cabeza y el borde de las aletas."],
+   confuse:["Con Azul Royal en ángulos de luz bajos — girar al pez suele revelar el verdadero tono verde en la cabeza."],
+   purity:["El verde puro depende de una capa de iridóforos más delgada que el azul; se selecciona por el tono en la cabeza bajo luz cenital."]},
+  {id:"negro-melano", name:"Negro Melano", hex:"#0d0d10", tags:["Sólido","Genética especial"],
+   recognize:["Negro absoluto, mate, sin ningún reflejo azul/verde ni zonas rojizas.","Las hembras con este gen en doble dosis suelen ser infértiles — dato genético, no visual, pero típico de la variedad."],
+   confuse:["Con Negro Orquídea, que sí tiene reflejos de color por debajo del negro."],
+   purity:["Cuanto más 'plano' y sin brillo se vea el negro, más puro es genéticamente (melanina real, no solo oscurecimiento por iridóforos)."]},
+  {id:"negro-orquidea", name:"Negro Orquídea / Terciopelo", hex:"#241b2f", tags:["Sólido","Fértil"],
+   recognize:["Negro profundo pero con un matiz violeta o azulado visible bajo luz directa — no es tan plano como el Melano."],
+   confuse:["Con Melano; la prueba es la luz: el Orquídea 'brilla' un poco, el Melano no."],
+   purity:["Se prefieren ejemplares donde el matiz de fondo (violeta/azul) sea parejo, no en manchas."]},
+  {id:"blanco", name:"Blanco / Platino", hex:"#eef2f0", tags:["Sólido","Opaco"],
+   recognize:["Blanco cremoso y opaco en todo el cuerpo y aletas, sin transparencia."],
+   confuse:["Con Cellophane (que es translúcido/rosado por la piel, no blanco opaco) y con Cambodia (cuerpo pálido pero aletas coloreadas)."],
+   purity:["El blanco puro no debe dejar ver los órganos internos ni tono rosado — si se transparenta, es Cellophane, no Blanco/Platino."]},
+  {id:"chocolate", name:"Chocolate", hex:"#4a2a1c", tags:["Sólido","Cuerpo oscuro"],
+   recognize:["Cuerpo marrón oscuro a casi negro con aletas de un marrón tostado/canela, más claro que el cuerpo."],
+   confuse:["Con Mostaza Gas; la diferencia es el matiz de la aleta: tostado/canela (Chocolate) vs. amarillo brillante (Mostaza Gas)."],
+   purity:["Se busca un solo tono marrón uniforme, sin manchas negras puras entremezcladas (que delatarían mezcla con Melano)."]},
+  {id:"cobre", name:"Cobre", hex:"#a15c32", tags:["Sólido","Metálico"],
+   recognize:["Color cobrizo/bronce con brillo metálico marcado, cambia de tono (rojizo-dorado) según el ángulo de luz."],
+   confuse:["Con Rojo sólido; la clave es el brillo — el Cobre reluce, el Rojo es mate."],
+   purity:["Es un color estructural inestable; se fija seleccionando ejemplares donde el brillo cubra toda la superficie, no solo la cabeza."]},
+];
+
+const patternColors = [
+  {id:"bicolor", name:"Bicolor", hex:"#7a3ea1", tags:["Patrón","2 colores"],
+   recognize:["Dos colores bien definidos y separados: típicamente cuerpo de un color y aletas de otro, con un límite claro (no degradado)."],
+   confuse:["Con Mostaza Gas, que técnicamente es un bicolor específico (cuerpo oscuro + aleta amarilla)."],
+   purity:["Cuanto más nítido el límite entre los dos colores, más 'puro' se considera el bicolor — evitar zonas veteadas."]},
+  {id:"multicolor", name:"Multicolor", hex:"#c2703f", tags:["Patrón","3+ colores"],
+   recognize:["Tres o más colores distribuidos sin un patrón simétrico definido — si tuviera simetría de bandas, sería Mariposa; si fuera inestable con manchas, sería Mármol."],
+   confuse:["Con Mármol y Koi; se diferencia porque el Multicolor no cambia con el tiempo y no tiene el fondo pálido típico del Koi."],
+   purity:["Se valora la nitidez de cada color por separado (sin mezclarse entre sí en los bordes)."]},
+  {id:"mariposa", name:"Mariposa (Butterfly)", hex:"#2f6f8f", tags:["Patrón","Bandas en aleta"],
+   recognize:["Una banda de color sólido en la base de la aleta y una segunda banda de otro color (a menudo blanco) en el borde exterior, como si la aleta tuviera dos capas."],
+   confuse:["Con un bicolor simple; la diferencia es que el patrón Mariposa es específicamente en las aletas, en bandas paralelas al borde."],
+   purity:["Se busca una división de banda lo más recta y pareja posible alrededor de toda la aleta."]},
+  {id:"marmol", name:"Mármol (Marble)", hex:"#8a8f99", tags:["Patrón","Inestable"],
+   recognize:["Manchas irregulares de dos o más colores (comúnmente con base blanca/pálida), como salpicaduras.","Es el único patrón que puede seguir cambiando de manchas durante toda la vida del pez."],
+   confuse:["Con Koi y Multicolor; se confirma que es Mármol si, al comparar fotos del mismo pez con semanas de diferencia, las manchas se movieron."],
+   purity:["No aplica 'pureza' como en los sólidos: aquí se valora el contraste entre manchas y la actividad del gen (llamado transposón o 'gen saltarín')."]},
+  {id:"koi", name:"Koi / Fancy Koi", hex:"#e0793a", tags:["Patrón","Variante de mármol"],
+   recognize:["Fondo blanco o muy pálido con manchas rojas, naranjas y/o negras bien delimitadas, imitando a un pez koi ornamental."],
+   confuse:["Con Mármol clásico; el Koi se distingue por su fondo casi siempre blanco/transparente y manchas de bordes más definidos."],
+   purity:["Se prefieren manchas grandes, redondeadas y de colores puros (rojo/negro sólidos), evitando tonos 'sucios' intermedios."]},
+  {id:"grizzle", name:"Grizzle", hex:"#b7ada0", tags:["Patrón","Veteado"],
+   recognize:["Un patrón de doble borde en cada escama que genera un veteado fino, como 'canas' sobre el color base — se ve mejor de cerca."],
+   confuse:["Con Mármol a simple vista; el Grizzle es mucho más fino y uniforme, escama por escama, no en parches grandes."],
+   purity:["Cuanto más parejo el veteado en todo el cuerpo, mejor expresado está el gen."]},
+  {id:"mascara", name:"Máscara / Nemo", hex:"#e2823a", tags:["Patrón","Cabeza"],
+   recognize:["Cara y opérculos de un color distinto (a menudo blanco o rosado pálido) que contrasta con el resto del cuerpo, como una máscara."],
+   confuse:["Con Piebald, con el que comparte la cara pálida — el Nemo/Máscara añade además bandas de color estilo pez payaso en el cuerpo."],
+   purity:["Se busca que la máscara cubra la cara de forma simétrica en ambos lados."]},
+  {id:"piebald", name:"Piebald", hex:"#e8b9a0", tags:["Patrón","Cara pálida"],
+   recognize:["Cara rosada o blanquecina sin importar el color del resto del cuerpo — es únicamente un rasgo de la zona facial."],
+   confuse:["Con Cambodia (cuerpo pálido completo); el Piebald solo afecta la cara, el resto del cuerpo mantiene su color normal."],
+   purity:["Se valora que el color de la cara no 'sangre' hacia el cuerpo."]},
+  {id:"dalmata", name:"Dálmata (Dalmatian)", hex:"#e7e2d6", tags:["Patrón","Manchado"],
+   recognize:["Fondo claro (blanco o pastel) con manchas pequeñas y redondas de un color oscuro (a menudo negro o azul) distribuidas al azar, igual que el pelaje de un dálmata."],
+   confuse:["Con Mármol; a diferencia del Mármol, las manchas del Dálmata suelen ser más pequeñas, redondeadas y numerosas, no en parches grandes."],
+   purity:["Se prefiere que las manchas sean nítidas y bien definidas, sin difuminarse hacia el fondo."]},
+  {id:"pina", name:"Piña (Pineapple)", hex:"#e6b84a", tags:["Patrón","Rejilla de escama"],
+   recognize:["Cada escama tiene un borde oscuro definido sobre un color de fondo cálido (amarillo/dorado), creando un efecto de rejilla o 'red' sobre todo el cuerpo, similar a la piel de una piña."],
+   confuse:["Con Grizzle; el patrón Piña es más regular y de contorno más oscuro/definido en cada escama, mientras que el Grizzle es un veteado más sutil."],
+   purity:["Se valora que la rejilla cubra el cuerpo entero de forma uniforme, sin zonas donde el borde de la escama desaparezca."]},
+  {id:"orquidea-color", name:"Orquídea (Orchid)", hex:"#d9b8c4", tags:["Patrón","Pastel"],
+   recognize:["Tono pastel rosado-grisáceo en el cuerpo con los bordes de las aletas de un tono más oscuro, dando un efecto degradado suave."],
+   confuse:["Con Cellophane o Blanco pálido; el Orchid conserva un matiz rosado/lila incluso bajo luz blanca, mientras que el Cellophane es más neutro/translúcido."],
+   purity:["Se busca que el degradado hacia el borde de la aleta sea parejo en las tres aletas principales (dorsal, caudal, anal)."]},
+];
+
+const scaleTypes = [
+  {id:"normal", name:"Escama normal", hex:"#3a6b73", tags:["Estructura"],
+   recognize:["Escamas lisas y delgadas; el color base se ve limpio, sin textura metálica ni bordes marcados."],
+   confuse:["Es la referencia — se compara contra ella para detectar Dragón."],
+   purity:["No hay 'pureza' de escama aquí; simplemente deja que el color base se exprese sin interferencia."]},
+  {id:"dragon", name:'Escama Dragón ("holofish")', hex:"#cfd8d6", tags:["Estructura","Metálica"],
+   recognize:["Escamas gruesas cubiertas por una capa extra de guanina que da un aspecto blanco/plateado nacarado y casi 'blindado'.","El color base puede quedar parcialmente tapado por este brillo, sobre todo en el cuerpo.","Es el rasgo que coloquialmente se conoce como 'holo' u 'holográfico' por su reflejo intenso bajo luz directa."],
+   confuse:["Con un simple brillo iridiscente (como en Azul Royal o Verde); la diferencia es el grosor visible de la escama y el borde blanco marcado alrededor de cada una."],
+   purity:["Un Dragón 'puro' cubre el cuerpo de forma pareja sin dejar zonas sin cubrir, pero sin tapar tanto el color que no se distinga cuál es (defecto llamado 'over-dragón')."]},
+];
+
+const purityFactors = [
+  {title:"Genética y línea de sangre",
+   body:["Fija un color cruzando ejemplares que ya lo expresan bien, evitando mezclar genes de colores distintos (line breeding).","Cada retrocruce con un color/patrón diferente 'diluye' la pureza durante varias generaciones.","Para colores inestables (Naranja, Amarillo, Mármol) se necesitan varias generaciones seleccionando solo a los hijos con el tono más limpio."]},
+  {title:"Calidad del agua",
+   body:["El amoníaco y nitrito elevados apagan el color y pueden causar rayas de estrés (bandas horizontales oscuras) que tapan el color real.","Agua limpia y parámetros estables (0 amoníaco/nitrito, cambios semanales del 25-30%) permiten que el color se exprese al máximo.","El agua muy dura o con pH muy alejado del rango del Betta (6.8–7.5) también opaca el brillo.","El tamaño del acuario influye indirectamente: un mínimo de 10 litros (2.5 galones) es tolerable, pero 38 litros (10 galones) o más mantiene los parámetros mucho más estables con menos esfuerzo, lo que se traduce en menos estrés y mejor color a largo plazo."]},
+  {title:"Alimentación",
+   body:["Los carotenoides (camarón, krill, Mysis, alimento con espirulina) intensifican rojos, naranjas y amarillos de forma similar a como el salmón obtiene su color.","Alimento vivo o congelado de calidad mejora el brillo iridiscente (azules, verdes, cobre) más que el pellet seco por sí solo.","Una dieta pobre o monótona con el tiempo apaga el color incluso en ejemplares bien fijados genéticamente."]},
+  {title:"Luz e iluminación",
+   body:["Una iluminación blanca directa y moderada (ni muy tenue ni excesiva) resalta los colores estructurales (azul, verde, cobre, Dragón).","Luz demasiado intensa y constante puede estresar al pez y provocar que oscurezca su color como mecanismo de defensa.","Un fondo oscuro en el acuario suele hacer que el color se vea más intenso por contraste."]},
+  {title:"Reducción del estrés",
+   body:["El estrés provoca 'rayas de estrés' horizontales que oscurecen y opacan cualquier color, incluso uno genéticamente puro.","Evitar manejo excesivo, cambios bruscos de temperatura y peleas con otros peces (los Betta son territoriales).","Un pez tranquilo y territorio propio muestra su color más intenso, sobre todo al 'flarear' (desplegar branquias y aletas)."]},
+  {title:"Edad y maduración",
+   body:["El color de un Betta joven no es definitivo: muchos colores (especialmente Cobre, Mostaza Gas y Mármol) siguen desarrollándose hasta los 4-6 meses.","Antes de reproducir, se recomienda 'acondicionar' a los reproductores 1-2 semanas con buena dieta y agua óptima para que expresen su color máximo.","Evaluar el color definitivo de un ejemplar recién comprado puede tardar varias semanas de aclimatación."]},
+];
+
+const tailTypes = [
+  {id:"veiltail", abbr:"VT", name:"Veiltail", genetics:"Sin gen dt ni ct", typicalColor:"#b3101a", badge:"🎀", nickname:"El clásico de acuario", photoUrl:"assets/betta-veiltail-vt.jpg", photoCredit:"",
+   desc:"Cola larga y colgante en forma de velo, sin ramificación de radios visible.",
+   recognize:["Cae hacia abajo por su propio peso, no se extiende horizontalmente.","Borde liso, sin picos ni ondulaciones."]},
+  {id:"delta", abbr:"D", name:"Delta", genetics:"Base sin gen halfmoon completo", typicalColor:"#c9a227", badge:"", nickname:"", photoUrl:"assets/betta-delta-d.jpg", photoCredit:"",
+   desc:"Forma triangular con bordes rectos; se abre pero no llega a los 180°.",
+   recognize:["Ángulo de apertura entre 60° y 120°.","Bordes rectos, sin la redondez del Halfmoon ni picos del Crowntail."]},
+  {id:"superdelta", abbr:"SD", name:"Super Delta", genetics:"Casi hm, sin fijar del todo", typicalColor:"#1f9e7a", badge:"", nickname:"", photoUrl:"assets/betta-superdelta-sd.jpg", photoCredit:"",
+   desc:"Como el Delta pero con una apertura mucho mayor, cercana al Halfmoon sin llegar a los 180° exactos.",
+   recognize:["Apertura entre 120° y 175°.","Es el paso intermedio típico al criar hacia Halfmoon."]},
+  {id:"halfmoon", abbr:"HM", name:"Halfmoon", genetics:"Gen hm en homocigosis", typicalColor:"#1c3fd6", badge:"🏆", nickname:"El de concurso", photoUrl:"assets/betta-halfmoon-hm.jpg", photoCredit:"",
+   desc:"La cola se abre exactamente 180°, formando una 'D' perfecta o media luna, con bordes rectos.",
+   recognize:["Ángulo de 180° exactos al desplegarse por completo.","Borde exterior perfectamente recto, sin curvatura."]},
+  {id:"overhalfmoon", abbr:"OHM", name:"Over Halfmoon", genetics:"hm + selección extrema", typicalColor:"#7a3ea1", badge:"", nickname:"", photoUrl:"assets/betta-overhalfmoon-ohm.jpg", photoCredit:"",
+   desc:"Supera los 180°, con solapamiento de los lóbulos superior e inferior.",
+   recognize:["Los bordes de la aleta se superponen entre sí al desplegarse.","Muy exigido en concursos, pero raro y difícil de mantener sano."]},
+  {id:"halfsun", abbr:"HS", name:"Half Sun", genetics:"hm + ct (rayos leves)", typicalColor:"#e0793a", badge:"", nickname:"", photoUrl:"assets/betta-halfsun-hs.jpg", photoCredit:"",
+   desc:"Un Halfmoon con puntas de radios ligeramente sobresalientes, a medio camino con el Crowntail.",
+   recognize:["Forma de 180° del Halfmoon, pero con pequeñas puntas en el borde en vez de ser totalmente liso."]},
+  {id:"crowntail", abbr:"CT", name:"Crowntail", genetics:"Gen ct", typicalColor:"#b3101a", badge:"🥊", nickname:"El peleador corona", photoUrl:"https://upload.wikimedia.org/wikipedia/commons/4/42/Betta_splendens_male_crowntail.png", photoCredit:"Foto real verificada — Wikimedia Commons, autor Anandarajkumar, licencia GFDL 1.2+",
+   desc:"Los radios sobresalen mucho más allá de la membrana, formando 'picos' tipo corona.",
+   recognize:["Picos bien separados donde se ve claramente el radio sin membrana entre ellos.","Puede ser de radio simple, doble o cruzado, según cuánto se ramifican las puntas.","Apodado así por su origen como pez de pelea en Tailandia e Indonesia — la corona expuesta imita la postura agresiva de flareo."]},
+  {id:"combtail", abbr:"CO", name:"Combtail", genetics:"ct expresado débilmente", typicalColor:"#4a2a1c", badge:"", nickname:"", photoUrl:"assets/betta-combtail-co.jpg", photoCredit:"Sin foto real verificada disponible — coloca aquí tu propia imagen con licencia (se usará automáticamente en cuanto exista el archivo)",
+   desc:"Versión suave del Crowntail: los radios sobresalen un poco pero la membrana casi los cubre.",
+   recognize:["Picos cortos y poco pronunciados, como un peine de dientes pequeños."]},
+  {id:"doubletail", abbr:"DT", name:"Doubletail", genetics:"Gen dt (recesivo)", typicalColor:"#5b7c99", badge:"✌️", nickname:"El de cola doble", photoUrl:"assets/betta-doubletail-dt.jpg", photoCredit:"",
+   desc:"La aleta caudal se divide en dos lóbulos simétricos, y la dorsal suele ser más ancha de lo normal.",
+   recognize:["Dos lóbulos claramente separados en la base de la cola.","Aleta dorsal notablemente más ancha que en un ejemplar de cola simple."]},
+  {id:"rosetail", abbr:"—", name:"Rosetail / Feathertail", genetics:"hm + sobre-ramificación", typicalColor:"#e2701b", badge:"🌹", nickname:"El de pétalos", photoUrl:"assets/betta-rosetail-rt.jpg", photoCredit:"",
+   desc:"Un Halfmoon con ramificación excesiva que ondula el borde como pétalos de rosa o plumas.",
+   recognize:["Borde ondulado en vez de recto, con textura de volante.","En casos extremos (Feathertail) puede dificultar la natación — vigilar el bienestar del pez."]},
+  {id:"roundtail", abbr:"RT", name:"Roundtail", genetics:"Sin dt ni ct", typicalColor:"#a15c32", badge:"", nickname:"", photoUrl:"assets/betta-roundtail-rt.jpg", photoCredit:"",
+   desc:"Cola redondeada sin picos ni forma triangular marcada.",
+   recognize:["Borde curvo y continuo, sin ningún ángulo recto ni pico."]},
+  {id:"spadetail", abbr:"ST", name:"Spadetail", genetics:"Sin dt ni ct", typicalColor:"#8a8f99", badge:"", nickname:"", photoUrl:"assets/betta-spadetail-st.jpg", photoCredit:"",
+   desc:"Forma de pala: base angosta que se ensancha y termina en una punta redondeada.",
+   recognize:["Silueta que recuerda a la pala de una baraja de cartas, más angosta en la base."]},
+  {id:"plakat", abbr:"PK", name:"Plakat", genetics:"Aleta corta (short-fin)", typicalColor:"#0d0d10", badge:"⚡", nickname:"El ágil de pelea", photoUrl:"assets/betta-plakat-pk.jpg", photoCredit:"",
+   desc:"Aleta caudal corta y redondeada u ovalada, propia del cuerpo Plakat.",
+   recognize:["Longitud de la cola apenas mayor al cuerpo, sin arrastre.","Puede combinarse con forma halfmoon corta (Halfmoon Plakat / HMPK) que abre 180° pero con radios cortos.","Es la cola corta original del pez de pelea siamés, antes de que se criara por aletas largas."]},
+];
+
+const goldfishColors = [
+  {id:"naranja-gf", name:"Naranja/Rojo (metálico)", hex:"#e8752c", tags:["Metálico","Clásico"],
+   recognize:["Naranja a rojo intenso y brillante, típico del goldfish 'de toda la vida'.","La escama metálica refleja la luz de forma pareja en todo el cuerpo."],
+   confuse:["Con Bronce/Chocolate, que es más apagado y oscuro, sin el mismo brillo."],
+   purity:["Se busca un naranja parejo sin parches blancos ni negros — si los tiene, ya es un patrón Calico o bicolor, no un naranja sólido."]},
+  {id:"blanco-gf", name:"Blanco", hex:"#eef2f0", tags:["Metálico/Nacarado"],
+   recognize:["Blanco brillante (si es metálico) o blanco mate translúcido (si es nacarado)."],
+   confuse:["Con Panda, que tiene manchas negras sobre el blanco."],
+   purity:["Un blanco puro no debe tener ningún parche naranja o negro."]},
+  {id:"negro-gf", name:"Negro (Moor)", hex:"#161616", tags:["Aterciopelado"],
+   recognize:["Negro aterciopelado uniforme en todo el cuerpo y aletas, sin brillo metálico marcado.","Es el color característico del Black Moor."],
+   confuse:["Con un ejemplar simplemente oscurecido por estrés — el Moor es negro incluso relajado y con buena salud."],
+   purity:["Cuanto más uniforme y sin parches rojizos o dorados, más puro el negro."]},
+  {id:"calico", name:"Calico (Nacarado)", hex:"#8a93a8", tags:["Nacarado","Multicolor"],
+   recognize:["Escama nacarada (translúcida, no metálica) con manchas de naranja, negro, blanco y a veces azul, todo sobre un fondo grisáceo/azulado.","Es el único patrón de color que combina naturalmente con escama no metálica."],
+   confuse:["Con Panda (blanco y negro simple); el Calico siempre tiene 3 o más colores."],
+   purity:["Se valoran manchas grandes y bien definidas en vez de un moteado uniforme y confuso."]},
+  {id:"bronce-gf", name:"Bronce/Chocolate", hex:"#7a4a2a", tags:["Metálico","Oscuro"],
+   recognize:["Marrón cobrizo apagado, intermedio entre el naranja y el negro — es en realidad una etapa de coloración del goldfish joven en muchos casos."],
+   confuse:["Con Naranja envejecido o con Negro que aún no termina de oscurecer."],
+   purity:["En ejemplares adultos que se quedan en este tono de forma estable (no de paso), se considera una variante de color fijada."]},
+  {id:"panda-gf", name:"Blanco y Negro (Panda)", hex:"#2b2b2b", tags:["Bicolor","Poco común"],
+   recognize:["Cuerpo blanco con manchas negras bien delimitadas, sin naranja — más común en Telescopios y Orandas jóvenes."],
+   confuse:["Con Calico, que además de blanco y negro casi siempre tiene naranja."],
+   purity:["Es un color inestable: muchos 'Panda' pierden el negro con la edad y se vuelven naranjas — se valora que lo mantengan pasado el primer año."]},
+  {id:"azul-gf", name:"Azul (raro)", hex:"#5b7c99", tags:["Metálico","Raro"],
+   recognize:["Azul grisáceo metálico parejo, uno de los colores más raros y buscados en goldfish."],
+   confuse:["Con un ejemplar Calico de fondo muy azulado sin manchas visibles."],
+   purity:["Se considera puro cuando cubre el cuerpo entero sin degradar hacia gris o plateado."]},
+];
+
+const goldfishScales = [
+  {id:"metalica-gf", name:"Escama Metálica", hex:"#e8752c", tags:["Estructura","Brillante"],
+   recognize:["Escama opaca pero muy reflectante, con un brillo uniforme tipo metal pulido — la más común en goldfish clásicos y fancy."],
+   confuse:["Con la escama Perla, que además de brillo tiene relieve/textura abultada."],
+   purity:["Un buen ejemplar metálico refleja la luz de forma pareja en todo el cuerpo, sin zonas opacas."]},
+  {id:"nacarada-gf", name:"Escama Nacarada/Calico", hex:"#cbb994", tags:["Estructura","Mate"],
+   recognize:["Escama translúcida y mate (sin brillo metálico) que deja entrever el color de la piel debajo — es la escama típica del Shubunkin y el Calico."],
+   confuse:["Con un ejemplar metálico deslavado; la clave es que la nacarada nunca refleja la luz como un espejo."],
+   purity:["Se valora que sea pareja en todo el cuerpo, sin parches metálicos mezclados."]},
+  {id:"perla-gf", name:"Escama Perla (Pearlscale)", hex:"#f0c9d8", tags:["Estructura","Abultada"],
+   recognize:["Cada escama se ve abultada y redondeada como una perla o cuenta, dando una textura de 'gofre' a todo el cuerpo."],
+   confuse:["No se confunde fácilmente — es la única escama con relieve 3D real, el resto son lisas."],
+   purity:["Se buscan escamas parejas en tamaño y relieve por todo el cuerpo, sin zonas lisas de escama normal mezcladas."]},
+];
+
+const goldfishVarieties = [
+  {id:"comun", abbr:"CM", photoUrl:"assets/goldfish-comun.jpg", name:"Común (Common Goldfish)", tailShape:"single", headFeature:"none", dorsal:true, typicalColor:"#e8752c", badge:"🐠", nickname:"El resistente de siempre",
+   desc:"Cuerpo delgado tipo torpedo, sin exageraciones — el goldfish 'de toda la vida'.",
+   recognize:["Cuerpo alargado y aerodinámico, muy parecido al pez salvaje.","Aleta caudal simple, poco bifurcada.","El más resistente y rápido de todas las variedades."]},
+  {id:"cometa", abbr:"CO", photoUrl:"assets/goldfish-cometa.jpg", name:"Cometa (Comet)", tailShape:"single-long", headFeature:"none", dorsal:true, typicalColor:"#d1461f", badge:"⚡", nickname:"El velocista",
+   desc:"Como el Común pero con una cola mucho más larga y profundamente bifurcada.",
+   recognize:["Cola larga en forma de horquilla, casi tan larga como el cuerpo.","Nado muy rápido y ágil; ideal para estanques exteriores grandes."]},
+  {id:"shubunkin", abbr:"SH", photoUrl:"assets/goldfish-shubunkin.jpg", name:"Shubunkin", tailShape:"single-long", headFeature:"none", dorsal:true, typicalColor:"#8a93a8", badge:"🎨", nickname:"El calico clásico",
+   desc:"Cuerpo tipo Cometa pero con escama nacarada y patrón calico (manchas azul, negro, naranja y blanco).",
+   recognize:["Escama nacarada translúcida, no metálica.","Patrón moteado con fondo azul grisáceo, único entre los goldfish de cola simple."]},
+  {id:"fantail", abbr:"FT", photoUrl:"assets/goldfish-fantail.jpg", name:"Cola de Abanico (Fantail)", tailShape:"double-short", headFeature:"none", dorsal:true, typicalColor:"#e8752c", badge:"🌀", nickname:"El fancy básico",
+   desc:"Primera variedad 'fancy': cuerpo más redondeado y cola doble corta, sin capuchón ni otras exageraciones.",
+   recognize:["Cuerpo en forma de huevo, más corto que el Común.","Cola dividida en dos lóbulos simétricos tipo abanico."]},
+  {id:"ryukin", abbr:"RY", photoUrl:"assets/goldfish-ryukin.jpg", name:"Ryukin", tailShape:"double-short", headFeature:"none", dorsal:true, typicalColor:"#d1461f", badge:"🐡", nickname:"El de joroba",
+   desc:"Cuerpo redondeado con una joroba pronunciada detrás de la cabeza y aleta dorsal alta.",
+   recognize:["Joroba/curvatura marcada en la espalda, justo detrás de la cabeza.","Cola doble larga, a menudo con textura ondulada."]},
+  {id:"oranda", abbr:"OR", photoUrl:"assets/goldfish-oranda.jpg", name:"Oranda", tailShape:"double-veil", headFeature:"wen", dorsal:true, typicalColor:"#e8752c", badge:"👑", nickname:"El del capuchón clásico",
+   desc:"Cuerpo ovalado con un capuchón (wen) de tejido carnoso sobre la cabeza y cola doble tipo velo.",
+   recognize:["Capuchón/gorro carnoso que cubre la parte superior e incluso los laterales de la cabeza — crece con la edad.","Cola doble larga y fluida, similar a un velo.","A diferencia del Ranchu, SÍ conserva la aleta dorsal."]},
+  {id:"ranchu", abbr:"RA", photoUrl:"assets/goldfish-ranchu.jpg", name:"Ranchu", tailShape:"double-short", headFeature:"wen-grande", dorsal:false, typicalColor:"#c94a2e", badge:"👑", nickname:"El sin aleta dorsal por excelencia",
+   desc:"Dorso arqueado sin aleta dorsal, capuchón voluminoso y cola corta doblada casi en ángulo recto respecto al cuerpo.",
+   recognize:["Ausencia total de aleta dorsal — su rasgo más distintivo.","Capuchón más grande y uniforme que el del Oranda, a veces cubriendo toda la cabeza.","Espalda muy arqueada vista desde arriba; es el rasgo de mayor valor en concursos japoneses."]},
+  {id:"lionhead", abbr:"LH", photoUrl:"assets/goldfish-lionhead.jpg", name:"Cabeza de León (Lionhead)", tailShape:"double-short", headFeature:"wen", dorsal:false, typicalColor:"#d97a3a", badge:"🦁", nickname:"El primo del Ranchu",
+   desc:"Muy similar al Ranchu (sin dorsal, con capuchón) pero de estándar distinto, con dorso menos arqueado.",
+   recognize:["Sin aleta dorsal, igual que el Ranchu.","Capuchón presente pero el dorso es más recto y menos arqueado que en el Ranchu."]},
+  {id:"telescopio", abbr:"TL", photoUrl:"assets/goldfish-telescopio.jpg", name:"Telescopio (Demekin)", tailShape:"double-veil", headFeature:"telescope", dorsal:true, typicalColor:"#d1732c", badge:"👀", nickname:"El de ojos saltones",
+   desc:"Cuerpo redondeado con ojos que sobresalen notablemente hacia los lados de la cabeza.",
+   recognize:["Ojos protuberantes y simétricos, visibles desde arriba y de frente.","Necesita un acuario sin bordes filosos por el riesgo de lesión ocular."]},
+  {id:"burbuja", abbr:"BE", photoUrl:"assets/goldfish-burbuja.jpg", name:"Ojos de Burbuja (Bubble Eye)", tailShape:"double-short", headFeature:"bubble", dorsal:false, typicalColor:"#d8c9a3", badge:"🫧", nickname:"El de mochilas oculares",
+   desc:"Dos sacos llenos de líquido que cuelgan bajo cada ojo, sin aleta dorsal.",
+   recognize:["Sacos translúcidos y frágiles bajo los ojos — se rompen con decoración filosa o corrientes fuertes.","Nado lento y torpe; necesita un acuario despejado."]},
+  {id:"celestial", abbr:"CE", photoUrl:"assets/goldfish-celestial.jpg", name:"Ojos Celestiales (Celestial Eye)", tailShape:"double-short", headFeature:"celestial", dorsal:false, typicalColor:"#e2701b", badge:"🔭", nickname:"El que mira al cielo",
+   desc:"Ojos que se desarrollan mirando hacia arriba en vez de hacia los lados, sin aleta dorsal.",
+   recognize:["Ojos orientados verticalmente hacia arriba desde una edad temprana.","Visión frontal limitada; competir por comida es más difícil para esta variedad."]},
+  {id:"moor", abbr:"BM", photoUrl:"assets/goldfish-moor.jpg", name:"Moor Negro (Black Moor)", tailShape:"double-veil", headFeature:"telescope", dorsal:true, typicalColor:"#161616", badge:"🖤", nickname:"El terciopelo negro",
+   desc:"Telescopio de color negro aterciopelado uniforme en todo el cuerpo.",
+   recognize:["Negro mate y uniforme, sin manchas de otro color.","Ojos protuberantes iguales a los del Telescopio — se considera una variante de color de esa misma raza."]},
+];
+
+const bettaChampions = [
+  {tailId:"crowntail", colorHex:"#b3101a", colorName:"Rojo", title:"Crowntail Rojo — \"El Peleador Corona\"",
+   note:"El clásico luchador tailandés/indonesio: radios expuestos tipo corona sobre un rojo sólido intenso. Criado originalmente para peleas, hoy es una de las colas más buscadas por su silueta agresiva y su carácter."},
+  {tailId:"halfmoon", colorHex:"#1c3fd6", colorName:"Azul Royal", title:"Halfmoon Azul Royal — \"El de Concurso\"",
+   note:"Apertura perfecta de 180° combinada con un azul joya intenso; es la combinación más fotografiada en exposiciones IBC y el estándar contra el que se comparan las demás colas."},
+  {tailId:"plakat", colorHex:"#a15c32", colorName:"Cobre", title:"Plakat Cobre — \"El más parecido al salvaje\"",
+   note:"Cuerpo corto y ágil con el brillo metálico del Cobre; conserva el temperamento y la robustez natatoria del Betta ancestral, antes de que se criara por aletas largas."},
+  {tailId:"doubletail", colorHex:"#c9a227", colorName:"Mostaza Gas", title:"Doubletail Mostaza Gas — \"El de doble aleta\"",
+   note:"Dos lóbulos caudales simétricos junto al contraste cuerpo oscuro / aleta amarilla del Mostaza Gas lo hacen instantáneamente reconocible desde cualquier ángulo."},
+  {tailId:"rosetail", colorHex:"#8a8f99", colorName:"Mármol", title:"Rosetail Mármol — \"El de pétalos cambiantes\"",
+   note:"La ramificación extra del Rosetail junto al patrón inestable del Mármol crea un ejemplar que literalmente cambia de aspecto con los meses."},
+  {tailId:"halfmoon", colorHex:"#cfd8d6", colorName:"Escama Dragón", title:"Halfmoon Dragón — el \"Holofish\"",
+   note:"La escama Dragón cubre el cuerpo con un brillo metálico casi blindado; es exactamente el ejemplar al que la mayoría se refiere cuando dice 'holofish'."},
+];
+
+const goldfishChampions = [
+  {varietyId:"oranda", colorHex:"#e8752c", title:"Oranda Naranja — \"El del capuchón clásico\"",
+   note:"El capuchón carnoso sobre la cabeza es su sello distintivo; cuanto más uniforme y voluminoso, más se valora en concursos de goldfish fancy."},
+  {varietyId:"ranchu", colorHex:"#c94a2e", title:"Ranchu Rojo — \"El sin aleta dorsal por excelencia\"",
+   note:"Su dorso arqueado y la ausencia total de aleta dorsal lo convierten en el estándar más exigente del goldfish fancy de origen japonés."},
+  {varietyId:"moor", colorHex:"#161616", title:"Black Moor — \"El terciopelo de ojos saltones\"",
+   note:"Negro aterciopelado uniforme combinado con ojos telescópicos; una de las combinaciones color + protuberancia de cabeza/ojos más icónicas del hobby."},
+  {varietyId:"cometa", colorHex:"#d1461f", title:"Cometa Rojo — \"El velocista de estanque\"",
+   note:"Cola larga y bifurcada pensada para nadar rápido; el más resistente para estanques exteriores con cambios de temperatura estacionales."},
+  {varietyId:"burbuja", colorHex:"#d8c9a3", title:"Bubble Eye Blanco — \"El de mochilas oculares\"",
+   note:"Los sacos bajo los ojos son frágiles y definen todo su manejo: se cría casi exclusivamente en acuarios sin decoración filosa ni corriente fuerte."},
+  {varietyId:"shubunkin", colorHex:"#8a93a8", title:"Shubunkin Calico — \"El nacarado moteado\"",
+   note:"Su escama nacarada y su patrón calico lo distinguen de inmediato de cualquier goldfish de escama metálica."},
+];
+
+const glossary = [
+  {term:"Iridóforo", def:"Célula de la piel que refleja la luz mediante cristales de guanina; responsable de los colores 'estructurales' como azul, verde y cobre (no son pigmento, son reflejo físico)."},
+  {term:"Melanina", def:"Pigmento real (no estructural) responsable del negro. El gen Melano da negro verdadero pero suele causar infertilidad en hembras homocigotas."},
+  {term:"Transposón (gen saltarín)", def:"Segmento de ADN que puede activarse/desactivarse durante la vida del pez; es la causa genética del patrón Mármol, por eso sus manchas cambian con el tiempo."},
+  {term:"Gen dt", def:"Gen recesivo de cola doble (Doubletail); duplica el lóbulo caudal y ensancha la dorsal."},
+  {term:"Gen ct", def:"Gen responsable del Crowntail; controla cuánto sobresalen los radios más allá de la membrana de la aleta."},
+  {term:"Gen hm", def:"Gen responsable de la apertura de 180° del Halfmoon; en su forma incompleta produce Delta o Super Delta."},
+  {term:"Cambodia", def:"Patrón de cuerpo pálido/rosado con aletas de color, distinto del Piebald porque afecta todo el cuerpo y no solo la cara."},
+  {term:"Flarear", def:"Comportamiento de despliegue de branquias y aletas del Betta; el momento en que mejor se aprecia el color real."},
+  {term:"Rayas de estrés", def:"Bandas horizontales oscuras que aparecen sobre el color base cuando el pez está estresado o enfermo; desaparecen al normalizarse la condición."},
+  {term:"Line breeding", def:"Técnica de cría que cruza ejemplares emparentados para fijar un rasgo (color, cola) de forma estable en la descendencia."},
+  {term:"Escama Dragón / Dragonscale", def:"Mutación que engruesa la capa de iridóforos sobre cada escama, dando un aspecto metálico y blanquecino — el 'holofish' del lenguaje coloquial."},
+  {term:"HMPK", def:"Halfmoon Plakat: cuerpo y aleta corta de Plakat combinados con la apertura de 180° típica del Halfmoon."},
+  {term:"Elephant Ear / Dumbo", def:"Rasgo de las aletas pectorales (no de la cola): son mucho más grandes y anchas de lo normal, pareciendo 'orejas de elefante' al desplegarse. Puede combinarse con cualquier tipo de cola."},
+  {term:"Abrazo nupcial", def:"Momento del desove del Betta en que el macho envuelve su cuerpo alrededor de la hembra para fecundar los huevos que ella libera."},
+  {term:"Tubérculos nupciales", def:"Puntos blancos ásperos que le salen al goldfish macho en los opérculos y primeros radios de las aletas pectorales durante la época de cría; es la forma más confiable de sexarlos."},
+  {term:"Wigglers", def:"Nombre común para los alevines de goldfish recién eclosionados, que se quedan pegados a superficies consumiendo su saco vitelino antes de nadar libremente."},
+  {term:"Culling (selección/descarte)", def:"Práctica de eliminar del programa de cría a los ejemplares que no cumplen el estándar deseado (color, cola, forma, salud), para no seguir reproduciendo sus defectos."},
+  {term:"Spawning mop", def:"Mopa de hilos de estambre que se usa como sustrato artificial para que el goldfish deposite sus huevos adhesivos durante el desove."},
+  {term:"Wen / Capuchón", def:"Protuberancia carnosa que crece sobre la cabeza de variedades de goldfish como el Oranda, el Ranchu y el Lionhead; crece con la edad y es uno de los rasgos más valorados en concursos."},
+  {term:"Ausencia de aleta dorsal", def:"Rasgo de variedades como el Ranchu, el Lionhead, el Bubble Eye y el Celestial Eye, en las que se seleccionó genéticamente la falta total de aleta dorsal como parte del estándar."},
+  {term:"Ojos telescópicos", def:"Ojos que sobresalen notablemente del cráneo hacia los lados, característicos del Telescopio (Demekin) y del Black Moor."},
+];
+
+const breedingData = {
+  betta: {
+    label: "Betta",
+    steps: [
+      {title:"Selección de los padres", body:[
+        "Edad ideal: 4-8 meses. Ya sexualmente maduros y con color/cola desarrollados, pero no viejos (la fertilidad y la calidad de la puesta bajan después del año).",
+        "Salud: aletas sin desgarros ni hongos, nado activo, buen apetito y sin signos de enfermedad en las 2 semanas previas.",
+        "Tamaño: la hembra puede ser igual o levemente más pequeña que el macho; evitar diferencias extremas de tamaño (riesgo de agresión).",
+        "Genética: elige la pareja según el objetivo (fijar un color o una cola concreta); evita cruces demasiado cercanos de forma repetida para no acumular defectos.",
+        "Temperamento: el macho no debe ser excesivamente agresivo; la hembra debe mostrar barras verticales (señal de receptividad) y responder con interés, no con miedo, al macho."
+      ]},
+      {title:"Día 0: el desove paso a paso", body:[
+        "1) Acondicionamiento (7-14 días antes): alimentar a ambos con comida viva o congelada rica en proteína (artemia adulta, larvas de mosquito), agua a 26-28°C.",
+        "2) Preparar el tanque de desove: recipiente de 10-20 litros, nivel de agua bajo (10-15 cm) para que el macho maneje bien los huevos, sin corriente ni filtro fuerte, con una planta flotante o un vaso de icopor para que arme el nido de burbujas.",
+        "3) Introducir primero al macho solo, 24-48 h antes, para que construya el nido.",
+        "4) Presentar a la hembra en un recipiente transparente dentro del mismo tanque 1-2 días, sin contacto físico, para observar el cortejo antes de liberarla.",
+        "5) Liberar a la hembra: el macho la corteja y persigue alrededor del nido hasta el 'abrazo nupcial' (el macho envuelve su cuerpo alrededor de la hembra), momento en el que se fecundan y liberan los huevos.",
+        "6) El macho recoge los huevos caídos con la boca y los coloca en el nido; el abrazo se repite muchas veces durante 1-3 horas hasta terminar la puesta.",
+        "7) Retirar a la hembra en cuanto termine el desove (se esconde y deja de producir huevos) — el macho puede atacarla si se queda, porque la percibe como amenaza para el nido.",
+        "8) El macho se queda solo cuidando el nido: repara burbujas, devuelve huevos caídos y prácticamente no come durante este periodo."
+      ]},
+      {title:"Huevos y primeros días", body:[
+        "Incubación: 24-36 horas a 26-28°C hasta la eclosión.",
+        "Días 1-3: las larvas cuelgan del nido o del fondo consumiendo su saco vitelino; el macho las devuelve al nido si se caen.",
+        "Nado libre (día 3-4): cuando empiezan a nadar horizontalmente, retirar al macho (o antes si se le ve comer crías).",
+        "Primera alimentación (día 4-5): infusorios, rotíferos o yema de huevo hervida muy diluida — la boca de la larva es diminuta.",
+        "Del día 6 al 10: pasar a nauplios de artemia recién eclosionados y microgusanos (microworms).",
+        "Cambios de agua: mínimos y con gotero en las primeras 2 semanas, sifoneando el fondo sin succionar a las crías."
+      ]},
+      {title:"Crecimiento hasta la adultez", body:[
+        "Semana 3-4: empiezan a notarse diferencias de tamaño; separar por tamaño para evitar canibalismo de los más grandes sobre los más chicos.",
+        "Mes 1-2: 3-4 tomas diarias (artemia, microgusanos y luego pellet triturado); cambios de agua cada 2-3 días conforme crecen y ensucian más.",
+        "Sexado: visible entre la semana 6 y 8 (ovipositor en hembras, aletas más largas en machos).",
+        "'Jarreo': cuando los machos empiezan a pelear entre sí (2-3 meses), se separan cada uno en su propio recipiente; las hembras pueden seguir juntas si hay espacio y escondites.",
+        "Adultez: 4-6 meses, con color y forma de cola ya definidos."
+      ]},
+      {title:"Agua y temperatura", body:[
+        "Temperatura de cría: 26-28°C, más cálida que el mantenimiento habitual (24-27°C), para estimular el desove y acelerar el desarrollo de las crías.",
+        "pH: 6.5-7.5, agua blanda a moderadamente dura.",
+        "Amoníaco y nitrito: 0 ppm estricto — los alevines son extremadamente sensibles a estos parámetros.",
+        "Estabilidad: evitar cualquier cambio brusco de temperatura durante la incubación y las primeras 2 semanas de vida."
+      ]},
+      {title:"Recipiente y nivel del agua", body:[
+        "El tanque de desove no necesita ser grande: 10-20 litros son suficientes.",
+        "Nivel de agua bajo (10-15 cm) durante el desove: facilita que el macho alcance y maneje los huevos y el nido sin gastar tanta energía nadando en profundidad.",
+        "Mantener ese nivel bajo las primeras 2-3 semanas de vida de las crías y luego subirlo gradualmente a medida que nadan mejor y se hace más manejo de agua."
+      ]},
+      {title:"¿Juntar varias camadas en un mismo recipiente?", body:[
+        "No es recomendable en general: aunque ahorra espacio y comida, incluso 1-2 días de diferencia de edad generan disparidad de tamaño, y las crías más grandes terminan comiéndose a las más chicas.",
+        "Si se hace, debe ser únicamente con camadas de la MISMA edad (mismo día de eclosión) y vigilando de cerca los primeros días.",
+        "La única ventaja real es logística: preparar una sola tanda de infusorios/artemia para más crías y un solo ciclo de mantenimiento — pero el riesgo de canibalismo suele superar ese ahorro en Betta."
+      ]},
+      {title:"Mejor época del año", body:[
+        "Al ser un pez tropical de interior con calentador, se puede reproducir todo el año si la temperatura se mantiene estable en 26-28°C.",
+        "Sin calentador, es más fácil en época cálida (verano), cuando la temperatura ambiente ayuda a sostener el agua caliente sin gasto extra.",
+        "Evitar desovar en temporadas de cambios bruscos de temperatura ambiente (entretiempo sin control): el estrés térmico baja la tasa de eclosión y la supervivencia de las crías."
+      ]},
+    ]
+  },
+  goldfish: {
+    label: "Goldfish (Golfis)",
+    steps: [
+      {title:"Selección de los padres", body:[
+        "Edad: sexualmente maduros desde el año de vida (algunas variedades fancy tardan 2-3 años); tamaño mínimo recomendado 7-10 cm.",
+        "Salud: cuerpo simétrico, columna recta, nado normal (crítico en variedades fancy con riesgo de problemas de vejiga natatoria), buen apetito.",
+        "Sexado en época de cría: los machos desarrollan 'tubérculos nupciales' (puntos blancos ásperos en opérculos y primeros radios de las aletas pectorales) y persiguen activamente a la hembra; la hembra se ve más ancha/redondeada por los huevos.",
+        "Genética: seleccionar según el estándar de la variedad (Común, Oranda, Ryukin, Telescopio, etc.) evitando reproducir ejemplares con deformidades severas transmisibles (columna curva, problemas de flotación).",
+        "Proporción recomendada: 2-3 machos por cada hembra, para asegurar una fertilización más completa de la puesta."
+      ]},
+      {title:"Día 0: el desove paso a paso", body:[
+        "1) Acondicionamiento (2-4 semanas antes): agua fría por debajo de 18°C simulando el invierno, con alimentación rica en proteína para estimular la producción de huevos.",
+        "2) Subir la temperatura gradualmente (simulando la llegada de la primavera) hasta 18-23°C: ese CAMBIO térmico es el verdadero disparador del desove, no una temperatura fija.",
+        "3) Preparar el criadero: tanque o zona de estanque con plantas de hoja fina o 'spawning mops' (mopas de estambre) donde la hembra pueda depositar los huevos adhesivos.",
+        "4) Introducir a los reproductores juntos: los machos persiguen y empujan activamente a la hembra contra las plantas durante horas, generalmente al amanecer.",
+        "5) El desove ocurre por fecundación EXTERNA: la hembra libera cientos o miles de huevos pegajosos entre la vegetación mientras nada, y los machos los fecundan al instante, sin ningún 'abrazo' como en el Betta.",
+        "6) Es un proceso brusco — asegúrate de que haya suficiente espacio y escondites para que la hembra pueda descansar entre persecuciones.",
+        "7) En cuanto termina el desove, retirar a TODOS los reproductores de inmediato: tanto machos como hembra se comen los huevos si se quedan, porque el goldfish no tiene cuidado parental."
+      ]},
+      {title:"Huevos y primeros días", body:[
+        "Los huevos son adhesivos, transparentes a amarillentos, de 1-1.5 mm, pegados a las plantas o la mopa.",
+        "Incubación: 4-7 días según la temperatura (más rápido a 20-24°C, más lento en agua fría).",
+        "Los huevos no fecundados se ven blancos opacos y suelen enmohecerse — conviene retirarlos para no contaminar a los fértiles.",
+        "Alevines recién nacidos ('wigglers'): se quedan pegados a superficies 2-3 días consumiendo su saco vitelino, sin nadar libremente.",
+        "Nado libre (día 4-5): empiezan a nadar horizontalmente en busca de comida.",
+        "Primera alimentación: infusorios o papilla de yema de huevo hervida, seguido de rotíferos; del día 7 al 10, nauplios de artemia recién eclosionados y microgusanos.",
+        "Los goldfish producen mucho desecho desde alevines: vigilar el amoníaco de cerca y usar un filtro esponja de baja succión desde el día 1."
+      ]},
+      {title:"Crecimiento hasta la adultez", body:[
+        "Semana 2-4: pasar gradualmente a papillas en polvo para alevines y luego a artemia adulta y dafnia.",
+        "Mes 1-3: crecimiento rápido; conviene hacer una selección temprana (culling) de ejemplares con deformidades (columna torcida, aleta caudal mal formada en variedades fancy) para no invertir recursos de más.",
+        "Espacio: a diferencia del Betta, las crías de goldfish pueden crecer juntas sin pelear — de hecho se desarrollan bien en grupo, pero necesitan mucho espacio y buena filtración por la cantidad de desechos que generan.",
+        "Sexado real y confiable: no aparece hasta la siguiente temporada de cría (casi 1 año), cuando salen los tubérculos nupciales en los machos.",
+        "Adultez: 1-2 años para alcanzar tamaño y forma adulta, aunque el goldfish sigue creciendo lentamente toda la vida."
+      ]},
+      {title:"Agua y temperatura", body:[
+        "Temperatura de desove: subida gradual desde 10-14°C (invierno simulado) hasta 18-23°C (primavera) — el cambio es el disparador, no un valor fijo como en el Betta.",
+        "El goldfish es de agua fría/templada: NO necesita calentador, y de hecho el calor constante todo el año reduce su tasa natural de desove.",
+        "pH: 7.0-8.0; tolera bien el agua dura.",
+        "Amoníaco y nitrito: 0 ppm, igual de crítico que en Betta durante la etapa de alevines."
+      ]},
+      {title:"Estanque, recipiente y nivel del agua", body:[
+        "En estanques exteriores: profundidad mínima recomendada de 45-60 cm en climas templados para estabilidad térmica.",
+        "En zonas con heladas: hasta 90 cm-1 m de profundidad, para que el fondo no se congele — el goldfish hiberna cerca del fondo en invierno.",
+        "Zona específica de desove: se prefiere una parte más somera del estanque (20-30 cm) con plantas, porque el agua poco profunda se calienta antes con el sol y adelanta el estímulo de desove.",
+        "En interior, un tanque de cría de 40-80 litros con buena vegetación o mopas es suficiente para una pareja o trío reproductor."
+      ]},
+      {title:"¿Juntar varias camadas en un mismo recipiente?", body:[
+        "Es más tolerable que en Betta, porque no hay canibalismo territorial agresivo entre tallas distintas — aunque los ejemplares más grandes sí pueden comerse alevines recién nacidos si la diferencia es de semanas.",
+        "Se recomienda juntar solo camadas con no más de 1-2 semanas de diferencia de edad, para minimizar la disparidad de tamaño.",
+        "Es una práctica común y recomendable entre criadores de goldfish: permite aprovechar el mismo cultivo de alimento vivo y el mismo ciclo de mantenimiento de agua para varias camadas a la vez."
+      ]},
+      {title:"Mejor época del año", body:[
+        "La primavera natural (paso de agua fría a templada) es la época ideal y más efectiva, porque ese ciclo frío-calor ES el gatillo hormonal del desove.",
+        "En interior con control de temperatura se puede inducir el ciclo en cualquier época, bajando la temperatura unas semanas y subiéndola después — pero exige más manejo que la cría de Betta.",
+        "Evitar intentar desovar en pleno verano con agua ya caliente de forma constante y sin haber pasado antes por el frío: sin ese disparo térmico previo, la tasa de desove baja mucho."
+      ]},
+    ]
+  }
+};
+
+const breederPath = [
+  {stage:"novato", label:"Novato", icon:"🌱", body:[
+    "Domina primero el mantenimiento básico antes de criar: ciclo del nitrógeno, cambios de agua regulares, cuarentena de peces nuevos.",
+    "Empieza con una sola pareja o una sola especie a la vez — no mezcles proyectos de cría desde el inicio.",
+    "Aprende a identificar sexo, edad y señales de salud de los reproductores antes de intentar el primer desove.",
+    "Lleva un registro simple desde la primera camada: fecha de desove, cantidad de huevos o crías, temperatura del agua.",
+    "Acepta que perder parte de la primera camada es normal — no significa que el proyecto haya fracasado.",
+    "Investiga el estándar básico de la variedad que crías (qué se considera un buen ejemplar en esa raza o tipo)."
+  ]},
+  {stage:"experimentado", label:"Experimentado", icon:"🧪", body:[
+    "Practica line-breeding controlado: cruza descendientes con ancestros o hermanos seleccionados para fijar un rasgo, llevando un árbol genealógico por escrito.",
+    "Cría con un objetivo claro por camada (fijar un color, una cola o una forma de cuerpo específica), no 'porque sí'.",
+    "Cultiva su propio alimento vivo (infusorios, artemia, microgusanos, dafnia) para no depender de compras externas.",
+    "Aplica selección (culling) de forma sistemática: descarta los ejemplares que no cumplen el estándar en vez de quedarse con toda la camada.",
+    "Maneja varias camadas simultáneas de forma organizada, con registros propios por lote (fecha, padres, resultados obtenidos).",
+    "Reconoce y previene enfermedades comunes de alevines (hongo en huevos, columna torcida, problemas de vejiga natatoria) antes de que se propaguen."
+  ]},
+  {stage:"premiado", label:"Premiado / Maestro criador", icon:"🏆", body:[
+    "Ha desarrollado su propia línea o cepa reconocible, con varias generaciones de resultados consistentes.",
+    "Participa y gana en concursos (IBC para Betta, sociedades de goldfish/koi) porque entiende a fondo los criterios exactos de los jueces.",
+    "Lleva registros genealógicos completos de varias generaciones, no solo de la última camada, y puede predecir el resultado de un cruce antes de hacerlo.",
+    "Mentoriza a otros criadores y suele ser referencia dentro de asociaciones o clubes especializados.",
+    "Equilibra siempre la belleza/estándar con la salud del pez — nunca sacrifica el bienestar solo por un rasgo extremo de exhibición.",
+    "Solo experimenta con cruces arriesgados (combinaciones de genes nuevas) cuando ya domina completamente los cruces básicos y puede permitirse camadas fallidas."
+  ]},
+];
+
+const levelUpTips = [
+  "Documenta todo desde el primer desove — no esperes a 'saber más' para empezar a llevar registros.",
+  "Únete a comunidades o clubes especializados (foros, asociaciones IBC, clubes de goldfish) para contrastar tu criterio con el de otros criadores.",
+  "Repite el mismo cruce u objetivo varias veces seguidas en vez de cambiar de proyecto constantemente — la repetición es lo que enseña a leer los patrones genéticos reales.",
+  "Aprende a hacer culling con criterio técnico, no por lástima, desde las primeras camadas.",
+  "Visita exposiciones o concursos como espectador antes de participar, para calibrar tu ojo contra el estándar real.",
+];
+
+/* ============ RENDER HELPERS ============ */
+
+function renderColorCards(list, containerId){
+  const el = document.getElementById(containerId);
+  el.innerHTML = list.map(c => `
+    <div class="card color-card" data-id="${c.id}">
+      <div class="swatch" style="background:${c.hex}" data-hex="${c.hex}"></div>
+      <div class="body">
+        <h3>${c.name} <span class="chevron">▾</span></h3>
+        <div class="tag-row">${c.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+        <div class="details">
+          <h4>Cómo reconocerlo</h4>
+          <ul>${c.recognize.map(x=>`<li>${x}</li>`).join("")}</ul>
+          <h4>Se confunde con</h4>
+          <ul>${c.confuse.map(x=>`<li>${x}</li>`).join("")}</ul>
+          <h4>Cómo lograrlo más puro</h4>
+          <ul>${c.purity.map(x=>`<li>${x}</li>`).join("")}</ul>
+        </div>
+      </div>
+    </div>
+  `).join("");
+  el.querySelectorAll(".color-card").forEach(card=>{
+    card.addEventListener("click", ()=> card.classList.toggle("open"));
+  });
+}
+renderColorCards(solidColors, "colorGridSolid");
+renderColorCards(patternColors, "colorGridPattern");
+renderColorCards(scaleTypes, "colorGridScale");
+renderColorCards(goldfishColors, "colorGridSolidGF");
+renderColorCards(goldfishScales, "colorGridScaleGF");
+
+document.getElementById("colorSpeciesToggle").querySelectorAll("button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.getElementById("colorSpeciesToggle").querySelectorAll("button").forEach(b=> b.classList.toggle("active", b===btn));
+    document.getElementById("colorBettaWrap").style.display = btn.dataset.species==="betta" ? "" : "none";
+    document.getElementById("colorGoldfishWrap").style.display = btn.dataset.species==="goldfish" ? "" : "none";
+  });
+});
+
+function renderPurityAccordion(){
+  const el = document.getElementById("purityAccordion");
+  el.innerHTML = purityFactors.map((f,i)=>`
+    <div class="acc-item">
+      <div class="acc-head"><span class="num">${i+1}</span>${f.title}</div>
+      <div class="acc-body"><ul>${f.body.map(b=>`<li>${b}</li>`).join("")}</ul></div>
+    </div>
+  `).join("");
+  el.querySelectorAll(".acc-item").forEach(item=>{
+    item.querySelector(".acc-head").addEventListener("click", ()=>{
+      item.classList.toggle("open");
+    });
+  });
+}
+renderPurityAccordion();
+
+/* ---- Advanced illustration helpers (used by Crowntail & Combtail) ---- */
+
+let svgUidCounter = 0;
+
+function shadeColor(hex, percent){
+  const num = parseInt(hex.slice(1), 16);
+  const t = percent < 0 ? 0 : 255;
+  const p = Math.abs(percent) / 100;
+  const R = (num >> 16), G = (num >> 8 & 0x00FF), B = (num & 0x0000FF);
+  const newR = Math.round((t - R) * p) + R;
+  const newG = Math.round((t - G) * p) + G;
+  const newB = Math.round((t - B) * p) + B;
+  return "#" + (0x1000000 + newR * 0x10000 + newG * 0x100 + newB).toString(16).slice(1);
+}
+
+function degToRad(d){ return d * Math.PI / 180; }
+
+// Builds a fan of thin, tapering, gently-bulged blade shapes (fin rays) radiating from a pivot.
+function buildRayFan({pivotX, pivotY, startDeg, endDeg, count, baseLen, lenVariance, baseWidth}){
+  const rays = [];
+  for(let i=0;i<count;i++){
+    const t = count===1 ? 0.5 : i/(count-1);
+    const deg = startDeg + (endDeg-startDeg)*t;
+    const rad = degToRad(deg);
+    const centerFactor = 1 - lenVariance*Math.abs(t-0.5)*2;
+    const len = baseLen*centerFactor;
+    const dx = Math.cos(rad), dy = Math.sin(rad);
+    const px = -dy, py = dx;
+    const halfW = baseWidth/2;
+    const baseLx = pivotX+px*halfW, baseLy = pivotY+py*halfW;
+    const baseRx = pivotX-px*halfW, baseRy = pivotY-py*halfW;
+    const tipX = pivotX+dx*len, tipY = pivotY+dy*len;
+    const midX = pivotX+dx*len*0.55, midY = pivotY+dy*len*0.55;
+    const bulge = halfW*0.6;
+    const ctrlLx = midX+px*bulge, ctrlLy = midY+py*bulge;
+    const ctrlRx = midX-px*bulge, ctrlRy = midY-py*bulge;
+    rays.push(`M${baseLx.toFixed(1)},${baseLy.toFixed(1)} Q${ctrlLx.toFixed(1)},${ctrlLy.toFixed(1)} ${tipX.toFixed(1)},${tipY.toFixed(1)} Q${ctrlRx.toFixed(1)},${ctrlRy.toFixed(1)} ${baseRx.toFixed(1)},${baseRy.toFixed(1)} Z`);
+  }
+  return rays;
+}
+
+// Fan-shaped connective membrane reaching only `ratio` of each ray's length (short = crown effect).
+function buildMembrane({pivotX, pivotY, startDeg, endDeg, count, baseLen, lenVariance, ratio}){
+  let d = `M${pivotX.toFixed(1)},${pivotY.toFixed(1)} `;
+  for(let i=0;i<count;i++){
+    const t = count===1 ? 0.5 : i/(count-1);
+    const deg = startDeg + (endDeg-startDeg)*t;
+    const rad = degToRad(deg);
+    const centerFactor = 1 - lenVariance*Math.abs(t-0.5)*2;
+    const len = baseLen*centerFactor*ratio;
+    const x = pivotX+Math.cos(rad)*len, y = pivotY+Math.sin(rad)*len;
+    d += `L${x.toFixed(1)},${y.toFixed(1)} `;
+  }
+  return d+"Z";
+}
+
+// Smooth rounded-fan outline with subtle "comb teeth" bumps along the outer edge.
+function buildCombEdge(pivotX, pivotY, startDeg, endDeg, samples, rBase, toothAmp, toothCount){
+  let d = `M${pivotX.toFixed(1)},${pivotY.toFixed(1)} `;
+  for(let i=0;i<=samples;i++){
+    const t = i/samples;
+    const deg = startDeg + (endDeg-startDeg)*t;
+    const rad = degToRad(deg);
+    const lenVariance = 1 - 0.18*Math.abs(t-0.5)*2;
+    const wave = Math.abs(((t*toothCount)%1)*2-1);
+    const r = rBase*lenVariance + toothAmp*wave - toothAmp*0.35;
+    const x = pivotX+Math.cos(rad)*r, y = pivotY+Math.sin(rad)*r;
+    d += `L${x.toFixed(1)},${y.toFixed(1)} `;
+  }
+  return d+"Z";
+}
+
+// Glossy layered eye (sclera + iris + pupil + specular highlight) and a soft double gill line.
+function eyeAndGill(cx, cy, mode){
+  const iris = mode==="bronze" ? "#3a2313" : "#3a0d10";
+  const sclera = mode==="bronze" ? "#f2e2c8" : "#f6e9df";
+  return `
+    <path d="M${cx-9},${cy+7} Q${cx-3.5},${cy+11} ${cx-9},${cy+15}" stroke="rgba(0,0,0,0.35)" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    <path d="M${cx-7},${cy+7.5} Q${cx-2},${cy+11} ${cx-7},${cy+14}" stroke="rgba(255,255,255,0.18)" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+    <ellipse cx="${cx}" cy="${cy}" rx="4.2" ry="3.6" fill="${sclera}" opacity="0.92"/>
+    <circle cx="${cx}" cy="${cy}" r="2.6" fill="${iris}"/>
+    <circle cx="${cx}" cy="${cy}" r="1.15" fill="#050505"/>
+    <circle cx="${cx-1}" cy="${cy-1}" r="0.55" fill="#ffffff" opacity="0.9"/>
+  `;
+}
+
+// Body ellipse with radial shading (light source upper-left) + soft sheen highlight.
+function fishBody(cx, cy, rx, ry, color, uidv){
+  const light = shadeColor(color, 32);
+  const dark = shadeColor(color, -45);
+  const outline = shadeColor(color, -60);
+  return `
+    <defs>
+      <radialGradient id="bodyGrad${uidv}" cx="35%" cy="30%" r="75%">
+        <stop offset="0%" stop-color="${light}"/>
+        <stop offset="55%" stop-color="${color}"/>
+        <stop offset="100%" stop-color="${dark}"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#bodyGrad${uidv})" stroke="${outline}" stroke-width="1.1"/>
+    <ellipse cx="${cx-rx*0.15}" cy="${cy-ry*0.35}" rx="${rx*0.4}" ry="${ry*0.28}" fill="#ffffff" opacity="0.14"/>
+  `;
+}
+
+const BODY_CX=112, BODY_CY=58, BODY_RX=40, BODY_RY=19;
+
+function crowntailIllustration(color){
+  const uidv = "ct"+(svgUidCounter++);
+  const c = color || "#b3101a";
+  const dark = shadeColor(c,-40), darker = shadeColor(c,-62), light = shadeColor(c,30);
+  const pivotX = BODY_CX+BODY_RX-4, pivotY = BODY_CY;
+
+  const tailRays = buildRayFan({pivotX, pivotY, startDeg:-48, endDeg:48, count:9, baseLen:78, lenVariance:0.28, baseWidth:5.5});
+  const tailMembrane = buildMembrane({pivotX, pivotY, startDeg:-48, endDeg:48, count:9, baseLen:78, lenVariance:0.28, ratio:0.36});
+
+  const dPivotX = BODY_CX+6, dPivotY = BODY_CY-BODY_RY+2;
+  const dorsalRays = buildRayFan({pivotX:dPivotX, pivotY:dPivotY, startDeg:-110, endDeg:-70, count:4, baseLen:20, lenVariance:0.18, baseWidth:2.4});
+  const dorsalMembrane = buildMembrane({pivotX:dPivotX, pivotY:dPivotY, startDeg:-110, endDeg:-70, count:4, baseLen:20, lenVariance:0.18, ratio:0.42});
+
+  const aPivotX = BODY_CX+4, aPivotY = BODY_CY+BODY_RY-2;
+  const analRays = buildRayFan({pivotX:aPivotX, pivotY:aPivotY, startDeg:70, endDeg:110, count:4, baseLen:17, lenVariance:0.18, baseWidth:2.2});
+  const analMembrane = buildMembrane({pivotX:aPivotX, pivotY:aPivotY, startDeg:70, endDeg:110, count:4, baseLen:17, lenVariance:0.18, ratio:0.42});
+
+  const grads = `<defs><linearGradient id="finGrad${uidv}" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="${light}"/><stop offset="55%" stop-color="${c}"/><stop offset="100%" stop-color="${dark}"/>
+  </linearGradient>
+  <filter id="shadow${uidv}" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="1.3" dy="2.2" stdDeviation="1.6" flood-color="#000" flood-opacity="0.4"/></filter></defs>`;
+
+  const membraneAttrs = `fill="url(#finGrad${uidv})" opacity="0.55"`;
+  const rayAttrs = `fill="url(#finGrad${uidv})" stroke="${darker}" stroke-width="0.6"`;
+
+  let g = "";
+  g += `<path d="${dorsalMembrane}" ${membraneAttrs}/>`;
+  dorsalRays.forEach(r=> g += `<path d="${r}" ${rayAttrs}/>`);
+  g += `<path d="${analMembrane}" ${membraneAttrs}/>`;
+  analRays.forEach(r=> g += `<path d="${r}" ${rayAttrs}/>`);
+  g += `<path d="${tailMembrane}" ${membraneAttrs}/>`;
+  tailRays.forEach(r=> g += `<path d="${r}" ${rayAttrs}/>`);
+  g += fishBody(BODY_CX, BODY_CY, BODY_RX, BODY_RY, c, uidv);
+  g += eyeAndGill(BODY_CX-BODY_RX*0.42, BODY_CY-3, "warm");
+
+  return `<svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">${grads}<g filter="url(#shadow${uidv})">${g}</g></svg>`;
+}
+
+function combtailIllustration(color){
+  const uidv = "co"+(svgUidCounter++);
+  const c = color || "#4a2a1c";
+  const dark = shadeColor(c,-40), darker = shadeColor(c,-60), light = shadeColor(c,28);
+  const pivotX = BODY_CX+BODY_RX-6, pivotY = BODY_CY;
+
+  const tailEdge = buildCombEdge(pivotX, pivotY, -44, 44, 48, 70, 6, 8);
+  const dPivotX = BODY_CX+6, dPivotY = BODY_CY-BODY_RY+2;
+  const dorsalEdge = buildCombEdge(dPivotX, dPivotY, -138, -92, 20, 17, 2, 3);
+  const aPivotX = BODY_CX+4, aPivotY = BODY_CY+BODY_RY-2;
+  const analEdge = buildCombEdge(aPivotX, aPivotY, 92, 138, 20, 15, 1.8, 3);
+
+  const grads = `<defs><linearGradient id="finGrad${uidv}" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="${light}"/><stop offset="50%" stop-color="${c}"/><stop offset="100%" stop-color="${dark}"/>
+  </linearGradient>
+  <filter id="shadow${uidv}" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="1.3" dy="2.2" stdDeviation="1.6" flood-color="#000" flood-opacity="0.4"/></filter></defs>`;
+
+  const edgeAttrs = `fill="url(#finGrad${uidv})" stroke="${darker}" stroke-width="0.6" opacity="0.94"`;
+
+  let g = "";
+  g += `<path d="${dorsalEdge}" ${edgeAttrs}/>`;
+  g += `<path d="${analEdge}" ${edgeAttrs}/>`;
+  g += `<path d="${tailEdge}" ${edgeAttrs}/>`;
+  g += fishBody(BODY_CX, BODY_CY, BODY_RX, BODY_RY, c, uidv);
+  g += eyeAndGill(BODY_CX-BODY_RX*0.42, BODY_CY-3, "bronze");
+
+  return `<svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">${grads}<g filter="url(#shadow${uidv})">${g}</g></svg>`;
+}
+
+function tailSvg(id, color){
+  if(id === "crowntail") return crowntailIllustration(color);
+  if(id === "combtail") return combtailIllustration(color);
+  // simple schematic fish silhouette + tail shape per type (unchanged for the rest)
+  const c = color || "#33d6c0";
+  const body = `<ellipse cx="115" cy="55" rx="42" ry="20" fill="${c}" opacity="0.9"/><circle cx="80" cy="50" r="3" fill="#03211d"/>`;
+  const tails = {
+    veiltail: `<path d="M150,45 C210,55 220,110 195,120 C175,90 160,65 150,55 Z" fill="${c}" opacity="0.75"/>`,
+    delta: `<path d="M150,40 L215,20 L215,90 Z" fill="${c}" opacity="0.75"/>`,
+    superdelta: `<path d="M150,38 L225,15 L225,95 Z" fill="${c}" opacity="0.75"/>`,
+    halfmoon: `<path d="M150,55 L230,10 A62,62 0 0 1 230,100 Z" fill="${c}" opacity="0.75"/>`,
+    overhalfmoon: `<path d="M150,55 L235,5 A70,70 0 0 1 235,105 Z" fill="${c}" opacity="0.7"/>`,
+    halfsun: `<path d="M150,55 L230,12 A60,60 0 0 1 230,98 Z" fill="${c}" opacity="0.75"/><path d="M160,20 L150,15 M180,12 L172,6 M200,10 L195,3 M160,90 L150,95 M180,98 L172,104 M200,100 L195,107" stroke="${c}" stroke-width="2"/>`,
+    doubletail: `<path d="M150,48 C190,30 205,25 215,35 C200,42 185,48 165,52 Z" fill="${c}" opacity="0.75"/><path d="M150,62 C190,80 205,85 215,75 C200,68 185,62 165,58 Z" fill="${c}" opacity="0.75"/>`,
+    rosetail: `<path d="M150,55 C175,20 235,15 225,40 C245,45 240,60 225,60 C245,70 240,90 220,80 C230,100 200,105 190,80 C175,95 155,75 150,55 Z" fill="${c}" opacity="0.7"/>`,
+    roundtail: `<path d="M150,55 C155,20 225,25 220,55 C225,85 155,90 150,55 Z" fill="${c}" opacity="0.75"/>`,
+    spadetail: `<path d="M150,50 L200,40 C225,45 225,65 200,70 L150,60 Z" fill="${c}" opacity="0.75"/>`,
+    plakat: `<path d="M150,50 C175,40 195,42 198,55 C195,68 175,70 150,60 Z" fill="${c}" opacity="0.85"/>`,
+  };
+  return `<svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">${tails[id]||""}${body}</svg>`;
+}
+
+function renderTails(){
+  const el = document.getElementById("tailGrid");
+  el.innerHTML = tailTypes.map(t=>`
+    <div class="card photo-card" data-id="${t.id}">
+      <span class="corner corner-tl"></span>
+      <span class="corner corner-br"></span>
+      ${t.badge ? `<span class="badge-pill card-badge">${t.badge}</span>` : ""}
+      <div class="photo-stage">
+        <img class="fish-photo" src="${t.photoUrl}" alt="Betta ${t.name}"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="fish-fallback" style="display:none">${tailSvg(t.id, t.typicalColor)}</div>
+      </div>
+      ${t.photoCredit ? `<span class="photo-credit">${t.photoCredit.includes('Wikimedia') ? '📷 Wikimedia Commons' : '⚠ sin foto real'}</span>` : ""}
+      <div class="card-label">
+        <span class="tag-code">${t.abbr}</span>
+        <span class="tag-name">${t.name}</span>
+      </div>
+      <div class="details">
+        ${t.nickname ? `<span class="badge-pill">${t.badge} ${t.nickname}</span>` : ""}
+        <p style="margin:8px 0 0;font-size:12.5px;color:var(--text-dim)"><b style="color:var(--text)">Genética:</b> ${t.genetics}</p>
+        <p style="margin:8px 0 0;font-size:12.5px;color:var(--text-dim)">${t.desc}</p>
+        <ul style="margin:8px 0 0;padding-left:16px;font-size:12px;color:var(--text-dim)">${t.recognize.map(r=>`<li>${r}</li>`).join("")}</ul>
+      </div>
+    </div>
+  `).join("");
+  el.querySelectorAll(".photo-card").forEach(card=>{
+    card.addEventListener("click", (e)=>{ card.classList.toggle("open"); });
+  });
+}
+renderTails();
+
+function goldfishSvg(varietyId, colorOverride){
+  const v = goldfishVarieties.find(x=>x.id===varietyId);
+  if(!v) return `<svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg"></svg>`;
+  const c = colorOverride || v.typicalColor;
+  const cx=110, cy=62, rx=44, ry=23;
+  const tails = {
+    single: `<path d="M148,44 L188,30 L190,88 L148,74 Z" fill="${c}" opacity="0.8"/>`,
+    "single-long": `<path d="M148,44 C182,38 205,18 222,12 C202,42 202,76 222,108 C205,100 182,80 148,74 Z" fill="${c}" opacity="0.75"/>`,
+    "double-short": `<path d="M148,44 C172,34 192,37 196,50 C182,53 165,53 148,54 Z" fill="${c}" opacity="0.8"/><path d="M148,74 C172,84 192,81 196,68 C182,65 165,65 148,64 Z" fill="${c}" opacity="0.8"/>`,
+    "double-veil": `<path d="M148,44 C190,44 210,86 192,112 C178,86 164,64 148,55 Z" fill="${c}" opacity="0.7"/><path d="M148,74 C190,74 210,32 192,6 C178,32 164,54 148,63 Z" fill="${c}" opacity="0.7"/>`,
+  };
+  const heads = {
+    none: "",
+    wen: `<circle cx="${cx-32}" cy="${cy-10}" r="8" fill="${c}"/><circle cx="${cx-24}" cy="${cy-16}" r="6.5" fill="${c}"/><circle cx="${cx-38}" cy="${cy-2}" r="6.5" fill="${c}"/>`,
+    "wen-grande": `<circle cx="${cx-32}" cy="${cy-11}" r="11" fill="${c}"/><circle cx="${cx-22}" cy="${cy-18}" r="8" fill="${c}"/><circle cx="${cx-40}" cy="${cy-2}" r="8" fill="${c}"/><circle cx="${cx-28}" cy="${cy-1}" r="7" fill="${c}"/>`,
+    telescope: `<circle cx="${cx-36}" cy="${cy-6}" r="7" fill="#fff" opacity="0.9"/><circle cx="${cx-36}" cy="${cy-6}" r="3.5" fill="#03211d"/>`,
+    bubble: `<circle cx="${cx-34}" cy="${cy+8}" r="9" fill="#fff" opacity="0.3"/><circle cx="${cx-34}" cy="${cy+8}" r="9" fill="none" stroke="#fff" stroke-width="1" opacity="0.6"/>`,
+    celestial: `<circle cx="${cx-32}" cy="${cy-15}" r="4" fill="#fff" opacity="0.9"/><circle cx="${cx-32}" cy="${cy-15}" r="2" fill="#03211d"/>`,
+  };
+  const dorsal = v.dorsal ? `<path d="M${cx-4},${cy-ry+2} L${cx+12},${cy-ry-16} L${cx+22},${cy-ry+4} Z" fill="${c}" opacity="0.7"/>` : "";
+  const eye = (v.headFeature==="telescope"||v.headFeature==="bubble") ? "" : `<circle cx="${cx-28}" cy="${cy-4}" r="3" fill="#03211d"/>`;
+  const body = `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${c}" opacity="0.92"/>`;
+  return `<svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg">${tails[v.tailShape]||""}${body}${dorsal}${heads[v.headFeature]||""}${eye}</svg>`;
+}
+
+function renderVarieties(){
+  const el = document.getElementById("varietyGrid");
+  el.innerHTML = goldfishVarieties.map(v=>`
+    <div class="card photo-card" data-id="${v.id}">
+      <span class="corner corner-tl"></span>
+      <span class="corner corner-br"></span>
+      <span class="badge-pill card-badge">${v.badge}</span>
+      <div class="photo-stage">
+        <img class="fish-photo" src="${v.photoUrl}" alt="Goldfish ${v.name}"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="fish-fallback" style="display:none">${goldfishSvg(v.id)}</div>
+      </div>
+      <span class="photo-credit">⚠ sin foto real</span>
+      <div class="card-label">
+        <span class="tag-code">${v.abbr}</span>
+        <span class="tag-name">${v.name}</span>
+      </div>
+      <div class="details">
+        <span class="badge-pill">${v.badge} ${v.nickname}</span>
+        <p style="margin:8px 0 0;font-size:12.5px;color:var(--text-dim)"><b style="color:var(--text)">Aleta dorsal:</b> ${v.dorsal ? "Sí" : "No"}</p>
+        <p style="margin:8px 0 0;font-size:12.5px;color:var(--text-dim)">${v.desc}</p>
+        <ul style="margin:8px 0 0;padding-left:16px;font-size:12px;color:var(--text-dim)">${v.recognize.map(r=>`<li>${r}</li>`).join("")}</ul>
+      </div>
+    </div>
+  `).join("");
+  el.querySelectorAll(".photo-card").forEach(card=>{
+    card.addEventListener("click", ()=> card.classList.toggle("open"));
+  });
+}
+renderVarieties();
+
+document.getElementById("tailSpeciesToggle").querySelectorAll("button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.getElementById("tailSpeciesToggle").querySelectorAll("button").forEach(b=> b.classList.toggle("active", b===btn));
+    document.getElementById("tailBettaWrap").style.display = btn.dataset.species==="betta" ? "" : "none";
+    document.getElementById("tailGoldfishWrap").style.display = btn.dataset.species==="goldfish" ? "" : "none";
+  });
+});
+
+/* ============ GALERÍA DE CAMPEONES ============ */
+
+let gallerySpecies = "betta";
+
+function renderGallery(){
+  const el = document.getElementById("galleryGrid");
+  if(gallerySpecies === "betta"){
+    el.innerHTML = bettaChampions.map(ch=>{
+      const tail = tailTypes.find(t=>t.id===ch.tailId);
+      return `
+        <div class="card champion-card">
+          <div class="champion-crown">🏆</div>
+          ${tailSvg(ch.tailId, ch.colorHex)}
+          <h3>${ch.title}</h3>
+          <div class="tag-row"><span class="tag">${tail.name}</span><span class="tag">${ch.colorName}</span></div>
+          <p>${ch.note}</p>
+        </div>`;
+    }).join("");
+  } else {
+    el.innerHTML = goldfishChampions.map(ch=>{
+      const v = goldfishVarieties.find(x=>x.id===ch.varietyId);
+      return `
+        <div class="card champion-card">
+          <div class="champion-crown">🏆</div>
+          ${goldfishSvg(ch.varietyId, ch.colorHex)}
+          <h3>${ch.title}</h3>
+          <div class="tag-row"><span class="tag">${v.name}</span><span class="tag">${v.badge} ${v.nickname}</span></div>
+          <p>${ch.note}</p>
+        </div>`;
+    }).join("");
+  }
+}
+renderGallery();
+
+document.getElementById("gallerySpeciesToggle").querySelectorAll("button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    gallerySpecies = btn.dataset.species;
+    document.getElementById("gallerySpeciesToggle").querySelectorAll("button").forEach(b=> b.classList.toggle("active", b===btn));
+    renderGallery();
+  });
+});
+
+/* ============ CRÍA Y DESOVE ============ */
+
+let currentSpecies = "betta";
+
+function renderBreeding(){
+  const el = document.getElementById("breedingAccordion");
+  const data = breedingData[currentSpecies];
+  el.innerHTML = data.steps.map((f,i)=>`
+    <div class="acc-item">
+      <div class="acc-head"><span class="num">${i+1}</span>${f.title}</div>
+      <div class="acc-body"><ul>${f.body.map(b=>`<li>${b}</li>`).join("")}</ul></div>
+    </div>
+  `).join("");
+  el.querySelectorAll(".acc-item").forEach(item=>{
+    item.querySelector(".acc-head").addEventListener("click", ()=>{
+      item.classList.toggle("open");
+    });
+  });
+}
+renderBreeding();
+
+document.getElementById("speciesToggle").querySelectorAll("button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    currentSpecies = btn.dataset.species;
+    document.getElementById("speciesToggle").querySelectorAll("button").forEach(b=> b.classList.toggle("active", b===btn));
+    renderBreeding();
+  });
+});
+
+/* ============ CAMINO DEL CRIADOR ============ */
+
+function renderBreederPath(){
+  const el = document.getElementById("stagesBox");
+  el.innerHTML = breederPath.map(s=>`
+    <div class="stage-card ${s.stage}">
+      <h3><span class="stage-icon">${s.icon}</span>${s.label}</h3>
+      <ul>${s.body.map(b=>`<li>${b}</li>`).join("")}</ul>
+    </div>
+  `).join("");
+  document.getElementById("levelUpList").innerHTML = levelUpTips.map(t=>`<li style="margin-bottom:6px">${t}</li>`).join("");
+}
+renderBreederPath();
+
+/* ============ BUILDER ============ */
+
+let builderSpecies = "betta";
+
+function fillSelect(id, list, labelFn){
+  const sel = document.getElementById(id);
+  sel.innerHTML = list.map((item,i)=>`<option value="${item.id}">${labelFn(item)}</option>`).join("");
+}
+fillSelect("selColor", solidColors, c=>c.name);
+fillSelect("selPattern", [{id:"solido",name:"Sólido (sin patrón)"}, ...patternColors], p=>p.name);
+fillSelect("selScale", scaleTypes, s=>s.name);
+fillSelect("selTail", tailTypes, t=>`${t.name} (${t.abbr})`);
+fillSelect("selBody", [
+  {id:"tradicional", name:"Betta tradicional (aleta larga)"},
+  {id:"plakat", name:"Plakat (aleta corta)"}
+], b=>b.name);
+
+fillSelect("selColorGF", goldfishColors, c=>c.name);
+fillSelect("selScaleGF", goldfishScales, s=>s.name);
+fillSelect("selVarietyGF", goldfishVarieties, v=>`${v.name} ${v.badge}`);
+
+function setPreviewSvg(svgString){
+  document.getElementById("previewSvg").outerHTML = svgString.replace("<svg ", `<svg id="previewSvg" style="width:88%;height:88%;" `);
+}
+
+function updatePreviewBetta(){
+  const color = solidColors.find(c=>c.id===document.getElementById("selColor").value);
+  const patternVal = document.getElementById("selPattern").value;
+  const pattern = patternColors.find(p=>p.id===patternVal);
+  const scale = scaleTypes.find(s=>s.id===document.getElementById("selScale").value);
+  const tail = tailTypes.find(t=>t.id===document.getElementById("selTail").value);
+  const bodyVal = document.getElementById("selBody").value;
+  const bodyName = bodyVal === "plakat" ? "Plakat (aleta corta)" : "Betta tradicional (aleta larga)";
+
+  setPreviewSvg(tailSvg(tail.id, color.hex));
+
+  const badge = tail.badge ? ` ${tail.badge} "${tail.nickname}"` : "";
+  const title = `${color.name}${pattern? " " + pattern.name : ""} · ${scale.name} · ${tail.name}${badge} · ${bodyName}`;
+  document.getElementById("previewTitle").textContent = title;
+
+  let text = `Un Betta ${bodyName.toLowerCase()} de color base ${color.name.toLowerCase()}`;
+  if(pattern) text += ` con patrón ${pattern.name.toLowerCase()}`;
+  text += `, ${scale.name === "Escama normal" ? "sin escama Dragón" : "con escama Dragón (aspecto metálico/holográfico)"} y cola tipo ${tail.name} (${tail.genetics}). `;
+  text += tail.desc;
+  document.getElementById("previewText").textContent = text;
+}
+
+function updatePreviewGoldfish(){
+  const color = goldfishColors.find(c=>c.id===document.getElementById("selColorGF").value);
+  const scale = goldfishScales.find(s=>s.id===document.getElementById("selScaleGF").value);
+  const variety = goldfishVarieties.find(v=>v.id===document.getElementById("selVarietyGF").value);
+
+  setPreviewSvg(goldfishSvg(variety.id, color.hex));
+
+  const title = `${color.name} · ${scale.name} · ${variety.name} ${variety.badge} "${variety.nickname}"`;
+  document.getElementById("previewTitle").textContent = title;
+
+  let text = `Un Goldfish variedad ${variety.name} de color ${color.name.toLowerCase()} y ${scale.name.toLowerCase()}. `;
+  text += `${variety.dorsal ? "Conserva la aleta dorsal." : "Sin aleta dorsal, seleccionada así en el estándar de esta variedad."} `;
+  text += variety.desc;
+  document.getElementById("previewText").textContent = text;
+}
+
+function updatePreview(){
+  if(builderSpecies === "betta") updatePreviewBetta(); else updatePreviewGoldfish();
+}
+["selColor","selPattern","selScale","selTail","selBody","selColorGF","selScaleGF","selVarietyGF"].forEach(id=>{
+  document.getElementById(id).addEventListener("change", updatePreview);
+});
+
+document.getElementById("builderSpeciesToggle").querySelectorAll("button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    builderSpecies = btn.dataset.species;
+    document.getElementById("builderSpeciesToggle").querySelectorAll("button").forEach(b=> b.classList.toggle("active", b===btn));
+    document.getElementById("builderBettaFields").classList.toggle("active", builderSpecies==="betta");
+    document.getElementById("builderGoldfishFields").classList.toggle("active", builderSpecies==="goldfish");
+    updatePreview();
+  });
+});
+
+updatePreview();
+
+/* ============ CHECKLIST ============ */
+
+function renderChecklist(){
+  const el = document.getElementById("checklistBox");
+  const items = translations[currentLang].checklist_items;
+  el.innerHTML = items.map((item,i)=>`
+    <label><input type="checkbox" data-i="${i}"> ${item}</label>
+  `).join("");
+  el.querySelectorAll("input").forEach(inp=>{
+    inp.addEventListener("change", updateScore);
+  });
+}
+function updateScore(){
+  const total = translations[currentLang].checklist_items.length;
+  const checked = document.querySelectorAll("#checklistBox input:checked").length;
+  const pct = Math.round((checked/total)*100);
+  document.getElementById("scoreFill").style.width = pct+"%";
+  let msg = "";
+  if(checked===0){ msg = t("score_hint"); }
+  else if(pct < 40){ msg = t("score_low").replace("{pct}", pct); }
+  else if(pct < 80){ msg = t("score_mid").replace("{pct}", pct); }
+  else { msg = t("score_high").replace("{pct}", pct); }
+  document.getElementById("scoreText").textContent = msg;
+}
+renderChecklist();
+
+/* ============ GLOSSARY ============ */
+
+function renderGlossary(filter){
+  const el = document.getElementById("glossaryList");
+  const f = (filter||"").toLowerCase();
+  const items = glossary.filter(g => g.term.toLowerCase().includes(f) || g.def.toLowerCase().includes(f));
+  el.innerHTML = items.map(g=>`
+    <div class="glossary-item"><b>${g.term}</b><p>${g.def}</p></div>
+  `).join("") || `<p style="color:var(--text-dim)">${t("glosario_no_results")}</p>`;
+}
+renderGlossary("");
+document.getElementById("glossarySearch").addEventListener("input", e=> renderGlossary(e.target.value));
+
+/* ============ NAVIGATION ============ */
+
+const sections = ["inicio","colores","pureza","colas","cuerpo","galeria","cria","camino","constructor","checklist","glosario","mercado","tiendas"];
+const navKeys = {
+  inicio:"nav_inicio", colores:"nav_colores", pureza:"nav_pureza", colas:"nav_colas", cuerpo:"nav_cuerpo",
+  galeria:"nav_galeria", cria:"nav_cria", camino:"nav_camino", constructor:"nav_constructor",
+  checklist:"nav_checklist", glosario:"nav_glosario", mercado:"nav_mercado", tiendas:"nav_tiendas"
+};
+
+function goTo(id){
+  sections.forEach(s=>{
+    document.getElementById(s).classList.toggle("active", s===id);
+  });
+  document.querySelectorAll(".nav-btn").forEach(b=> b.classList.toggle("active", b.dataset.section===id));
+  document.querySelectorAll(".mobile-topnav button").forEach(b=> b.classList.toggle("active", b.dataset.section===id));
+  window.scrollTo({top:0, behavior:"instant"});
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn=>{
+  btn.addEventListener("click", ()=> goTo(btn.dataset.section));
+});
+
+const mobileNav = document.getElementById("mobileNav");
+function renderMobileNav(){
+  mobileNav.innerHTML = sections.map((s,i)=>`<button data-section="${s}" class="${document.getElementById(s).classList.contains('active')?'active':''}">${t(navKeys[s])}</button>`).join("");
+  mobileNav.querySelectorAll("button").forEach(btn=>{
+    btn.addEventListener("click", ()=> goTo(btn.dataset.section));
+  });
+}
+renderMobileNav();
+
+/* ============ IDIOMAS (i18n) ============ */
+
+
+function applyLanguage(lang){
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key = el.getAttribute("data-i18n");
+    el.innerHTML = t(key);
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+    const key = el.getAttribute("data-i18n-placeholder");
+    el.setAttribute("placeholder", t(key));
+  });
+  document.getElementById("langScopeNote").style.display = lang === "es" ? "none" : "block";
+  document.querySelectorAll("#langSwitch button").forEach(b=> b.classList.toggle("active", b.dataset.lang===lang));
+  renderMobileNav();
+  goTo(document.querySelector("section.active").id);
+  if(typeof renderChecklist === "function") renderChecklist();
+  if(typeof updateScore === "function") updateScore();
+  if(typeof renderNews === "function") renderNews();
+}
+
+document.querySelectorAll("#langSwitch button").forEach(btn=>{
+  btn.addEventListener("click", ()=> applyLanguage(btn.dataset.lang));
+});
+
+/* ============ ASISTENTE IA (simulado) ============ */
+
+/* Enciclopedia veterinaria: base de conocimiento obligatoria del asistente,
+   separada estrictamente por especie porque Betta y Goldfish toleran los químicos de forma distinta. */
+const vetKB = {
+  es: [
+    {id:"hidropesia", kw:["hidropesia","hidropesía","efecto pina","efecto piña","dropsy","escamas levantadas","ojos saltones","exoftalmia","abdomen hinchado"],
+      diagnostico:"Escamas completamente levantadas en 'efecto piña', ojos saltones (exoftalmia) y abdomen severamente hinchado. Es hidropesía: un fallo orgánico o retención de líquidos, casi siempre secundario a una infección bacteriana o daño renal/hepático.",
+      aislamiento:"Aísla al pez en un acuario hospital aparte, sin sustrato ni decoración agresiva, con parámetros estables (0 ppm amoníaco/nitrito) y buena oxigenación.",
+      tratamiento:{
+        betta:"Sal de Epsom (sulfato de magnesio) a razón de 1 cucharadita por cada 5 litros, para reducir la presión osmótica. Si el origen es bacteriano, tratamiento antibiótico de amplio espectro (Amoxicilina o Enrofloxacina) disuelto en el agua del hospital.",
+        goldfish:"Cambios de agua diarios del 50%. Si la causa es una obstrucción intestinal que presiona los órganos, alimenta exclusivamente con guisantes cocidos y pelados. Si el pez no evacúa, se necesitan antibióticos específicos."
+      }},
+    {id:"podredumbre", kw:["podredumbre","aletas deshilachadas","fin rot","aletas negras","vellosidades blancas","aletas rojas"],
+      diagnostico:"Bordes de las aletas deshilachados, negros, rojos o con vellosidades blancas. Es podredumbre de aletas: infección bacteriana o fúngica, casi siempre desencadenada por mala calidad de agua.",
+      aislamiento:"Mejora de inmediato la calidad del agua (0 ppm amoníaco/nitritos, cambios del 25-30%); en casos avanzados, aísla en un acuario hospital para medicar sin afectar el ciclo del acuario principal.",
+      tratamiento:{
+        betta:"Añade extracto de hojas de almendro indio (Terminalia catappa) por sus propiedades antibacterianas naturales. En casos graves, azul de metileno o baños cortos de sal marina sin yodo.",
+        goldfish:"Cambios de agua masivos. Si la infección avanza rápido hacia la base del cuerpo (podredumbre del pedúnculo), medica con verde de malaquita o acriflavina."
+      }},
+    {id:"vejiga", kw:["vejiga natatoria","nada de lado","flota","no puede bajar","boca abajo","swim bladder"],
+      diagnostico:"El pez nada de lado, boca abajo, o flota en la superficie sin poder bajar. Es enfermedad de la vejiga natatoria, típica en Goldfish de cuerpo redondo (Oranda, Ranchu) pero posible en Betta por sobrealimentación.",
+      aislamiento:"No siempre requiere aislamiento estricto, pero reduce el estrés del pez: corriente baja, sin otros peces persiguiéndolo mientras no controla bien su flotación.",
+      tratamiento:{
+        goldfish:"Ayuno estricto de 48 a 72 horas. Eleva la temperatura del agua gradualmente a 24°C. Tras el ayuno, da guisantes hervidos sin piel, picados en trozos pequeños. Evita alimentos comerciales secos que floten y hagan tragar aire.",
+        betta:"Menos común, pero ocurre por sobrealimentación. Reduce la cantidad de comida a 2 o 3 pellets diarios de alta calidad, previamente hidratados antes de dárselos."
+      }},
+    {id:"puntoblanco", kw:["punto blanco","ich","ick","ichthyophthirius","puntos blancos","se rasca","parecen sal"],
+      diagnostico:"Pequeños puntos blancos parecidos a granos de sal esparcidos por el cuerpo y las aletas; el pez se rasca contra objetos del acuario. Es Ictioftiriasis (punto blanco), causada por el parásito Ichthyophthirius multifiliis.",
+      aislamiento:"Trata todo el acuario, no solo al pez afectado — el parásito tiene fases libres en el agua que infectan a los demás habitantes.",
+      tratamiento:{
+        general:"Termoterapia: sube la temperatura a 27-28°C de forma lenta y gradual (el Betta lo tolera mejor; en Goldfish asegura una aireación fuerte por la pérdida de oxígeno al calentar). Aplica un antiparasitario comercial a base de verde de malaquita o formalina durante 7 a 10 días para romper el ciclo completo del parásito."
+      }},
+    {id:"escamas", kw:["tipo de escama","escamas ctenoideas","escamas cicloideas","gen dragon","gen dragón","ceguera por escama"],
+      info:"Betta splendens tiene escamas ctenoideas (con bordes dentados diminutos); el 'gen dragón' engruesa esa capa haciéndola opaca y blanca, y en casos extremos puede cubrir los ojos y causar ceguera por escama dragón. El Goldfish (Carassius auratus) tiene escamas cicloideas, lisas y redondeadas, que según su brillo se clasifican en Metálicas (mucha guanina), Mates (sin reflejo, translúcidas) y Cálicas/Nacaradas (mezcla de ambas)."},
+    {kw:["ph","oranda","dorada"], a:"Un Goldfish Oranda está cómodo con pH 7.0-8.0, agua entre 18-23°C (no necesita calentador) y buena filtración, ya que produce bastante desecho. Evita cambios bruscos de pH: más importante que el número exacto es la estabilidad."},
+    {kw:["halfmoon","180"], a:"Un Halfmoon bien fijado abre exactamente 180° con el borde exterior recto, sin curvarse. Para mantenerlo sano, evita el sobre-flareo diario (agota al pez) y dale buena alimentación proteica para sostener el tamaño de la aleta."},
+    {kw:["hola","buenas","hi","hello"], a:"¡Hola! Soy el asistente veterinario de esta guía. Describe los síntomas de tu pez (por ejemplo: podredumbre de aletas, hidropesía, punto blanco, vejiga natatoria) y te doy diagnóstico, aislamiento y tratamiento — separado para Betta o Goldfish."},
+  ],
+  en: [
+    {id:"hidropesia", kw:["dropsy","pinecone","raised scales","bulging eyes","exophthalmia","swollen abdomen"],
+      diagnostico:"Scales fully raised in a 'pinecone' effect, bulging eyes (exophthalmia) and a severely swollen abdomen. This is dropsy: organ failure or fluid retention, almost always secondary to a bacterial infection or kidney/liver damage.",
+      aislamiento:"Isolate the fish in a separate hospital tank, with no substrate or aggressive decor, stable parameters (0 ppm ammonia/nitrite) and good oxygenation.",
+      tratamiento:{
+        betta:"Epsom salt (magnesium sulfate) at 1 teaspoon per 5 liters, to reduce osmotic pressure. If bacterial in origin, a broad-spectrum antibiotic (Amoxicillin or Enrofloxacin) dissolved in the hospital tank water.",
+        goldfish:"Daily 50% water changes. If caused by an intestinal blockage pressing on the organs, feed exclusively cooked, peeled peas. If the fish doesn't pass waste, specific antibiotics are needed."
+      }},
+    {id:"podredumbre", kw:["fin rot","frayed fins","black fins","white fuzz"],
+      diagnostico:"Frayed fin edges, black, red, or with white fuzzy growths. This is fin rot: a bacterial or fungal infection, almost always triggered by poor water quality.",
+      aislamiento:"Improve water quality immediately (0 ppm ammonia/nitrite, 25-30% changes); in advanced cases, isolate in a hospital tank to medicate without disturbing the main tank's cycle.",
+      tratamiento:{
+        betta:"Add Indian almond leaf extract (Terminalia catappa) for its natural antibacterial properties. In severe cases, methylene blue or short baths in non-iodized marine salt.",
+        goldfish:"Massive water changes. If the infection is advancing quickly toward the body (body/peduncle rot), medicate with malachite green or acriflavine."
+      }},
+    {id:"vejiga", kw:["swim bladder","swims sideways","floats","can't sink","upside down"],
+      diagnostico:"The fish swims sideways, upside down, or floats at the surface unable to sink. This is swim bladder disease, typical in round-bodied Goldfish (Oranda, Ranchu) but possible in Betta from overfeeding.",
+      aislamiento:"Strict isolation isn't always necessary, but reduce the fish's stress: low current, no tankmates chasing it while its buoyancy is impaired.",
+      tratamiento:{
+        goldfish:"Strict 48-72 hour fast. Gradually raise water temperature to 24°C. After the fast, feed boiled, peeled peas cut into small pieces. Avoid floating dry commercial food that makes them gulp air.",
+        betta:"Less common, but happens from overfeeding. Reduce food to 2-3 high-quality pellets a day, pre-soaked in water before feeding."
+      }},
+    {id:"puntoblanco", kw:["ich","ick","white spot","ichthyophthirius","scratching"],
+      diagnostico:"Small white spots resembling grains of salt scattered over the body and fins; the fish scratches against tank objects. This is Ich (white spot disease), caused by the parasite Ichthyophthirius multifiliis.",
+      aislamiento:"Treat the whole tank, not just the affected fish — the parasite has free-swimming stages in the water that infect other tankmates.",
+      tratamiento:{
+        general:"Heat therapy: slowly and gradually raise temperature to 27-28°C (Betta tolerates this better; for Goldfish ensure strong aeration due to oxygen loss when heating). Apply a commercial antiparasitic based on malachite green or formalin for 7 to 10 days to break the parasite's full cycle."
+      }},
+    {id:"escamas", kw:["scale type","ctenoid scales","cycloid scales","dragon gene","dragon scale blindness"],
+      info:"Betta splendens has ctenoid scales (with tiny toothed edges); the 'dragon gene' thickens that layer into an opaque white coat, which in extreme cases can cover the eyes and cause dragon-scale blindness. Goldfish (Carassius auratus) have cycloid scales, smooth and rounded, classified by shine into Metallic (high guanine), Matte (no shine, translucent) and Calico/Nacreous (a mix of both)."},
+    {kw:["ph","oranda","goldfish"], a:"An Oranda Goldfish is comfortable at pH 7.0-8.0, water between 18-23°C (no heater needed) and strong filtration, since it produces a lot of waste. Avoid sharp pH swings — stability matters more than the exact number."},
+    {kw:["halfmoon","180"], a:"A well-fixed Halfmoon opens to exactly 180° with a straight outer edge, no curve. To keep it healthy, avoid daily over-flaring (it tires the fish) and feed a protein-rich diet to support fin size."},
+    {kw:["hi","hello","hey"], a:"Hi! I'm this guide's veterinary assistant. Describe your fish's symptoms (e.g. fin rot, dropsy, ich, swim bladder) and I'll give you diagnosis, isolation and treatment — split by Betta or Goldfish."},
+  ],
+  ru: [
+    {id:"hidropesia", kw:["водянка","эффект шишки","вздутые глаза","пучеглазие","dropsy","вздутый живот"],
+      diagnostico:"Чешуя полностью приподнята («эффект шишки»), выпученные глаза (экзофтальм) и сильно вздутый живот. Это водянка: органная недостаточность или задержка жидкости, почти всегда вторичная к бактериальной инфекции или повреждению почек/печени.",
+      aislamiento:"Изолируй рыбку в отдельном карантинном аквариуме, без грунта и агрессивного декора, со стабильными параметрами (0 ppm аммиака/нитрита) и хорошей аэрацией.",
+      tratamiento:{
+        betta:"Эпсомская соль (сульфат магния) из расчёта 1 чайная ложка на 5 литров, чтобы снизить осмотическое давление. Если причина бактериальная — антибиотик широкого спектра (амоксициллин или энрофлоксацин), растворённый в воде карантина.",
+        goldfish:"Ежедневная подмена 50% воды. Если причина — кишечная непроходимость, давящая на органы, корми исключительно варёным очищенным горохом. Если рыбка не испражняется, нужны специфические антибиотики."
+      }},
+    {id:"podredumbre", kw:["гниль плавников","рваные плавники","чёрные плавники","белый налёт","fin rot"],
+      diagnostico:"Рваные края плавников, чёрные, красные или с белым пушистым налётом. Это гниль плавников: бактериальная или грибковая инфекция, почти всегда вызванная плохим качеством воды.",
+      aislamiento:"Немедленно улучши качество воды (0 ppm аммиака/нитритов, подмены 25-30%); в запущенных случаях изолируй в карантинном аквариуме, чтобы лечить, не нарушая цикл основного аквариума.",
+      tratamiento:{
+        betta:"Добавь экстракт листьев миндаля индийского (Terminalia catappa) за его природные антибактериальные свойства. В тяжёлых случаях — метиленовый синий или короткие ванны с нейодированной морской солью.",
+        goldfish:"Массированные подмены воды. Если инфекция быстро продвигается к телу (гниль стебля хвоста), лечи малахитовым зелёным или акрифлавином."
+      }},
+    {id:"vejiga", kw:["плавательный пузырь","плавает боком","всплывает","не может опуститься","swim bladder"],
+      diagnostico:"Рыбка плавает боком, кверху брюхом или всплывает на поверхность, не в силах опуститься. Это болезнь плавательного пузыря, типичная для круглотелых золотых рыбок (Оранда, Ранчу), но возможная и у Бетты из-за перекорма.",
+      aislamiento:"Строгая изоляция не всегда обязательна, но снизь стресс рыбки: слабое течение, без соседей, которые её преследуют, пока плавучесть нарушена.",
+      tratamiento:{
+        goldfish:"Строгое голодание 48-72 часа. Постепенно подними температуру воды до 24°C. После голодания давай варёный очищенный горох, нарезанный мелкими кусочками. Избегай плавающего сухого корма, из-за которого рыбка заглатывает воздух.",
+        betta:"Реже встречается, но бывает из-за перекорма. Сократи количество корма до 2-3 качественных гранул в день, предварительно размоченных в воде."
+      }},
+    {id:"puntoblanco", kw:["белая точка","ихтиофтириоз","ich","белые точки","чешется"],
+      diagnostico:"Мелкие белые точки, похожие на крупинки соли, разбросанные по телу и плавникам; рыбка трётся о предметы в аквариуме. Это ихтиофтириоз (манка), вызванный паразитом Ichthyophthirius multifiliis.",
+      aislamiento:"Лечи весь аквариум, а не только заражённую рыбку — у паразита есть свободноплавающая стадия в воде, заражающая остальных обитателей.",
+      tratamiento:{
+        general:"Термотерапия: медленно и постепенно подними температуру до 27-28°C (Бетта переносит это лучше; для золотых рыбок обеспечь сильную аэрацию из-за потери кислорода при нагреве). Применяй коммерческий антипаразитарный препарат на основе малахитового зелёного или формалина в течение 7-10 дней, чтобы разорвать полный цикл паразита."
+      }},
+    {id:"escamas", kw:["тип чешуи","ктеноидная чешуя","циклоидная чешуя","ген дракона","слепота от чешуи"],
+      info:"У Betta splendens чешуя ктеноидного типа (с мельчайшими зазубренными краями); «ген дракона» утолщает этот слой до непрозрачного белого покрова, который в крайних случаях может закрыть глаза и вызвать слепоту от чешуи дракона. У золотой рыбки (Carassius auratus) чешуя циклоидного типа, гладкая и округлая; по блеску делится на Металлическую (много гуанина), Матовую (без блеска, полупрозрачная) и Калико/Перламутровую (смесь обеих)."},
+    {kw:["ph","оранда","золотая рыбка"], a:"Золотой рыбке Оранда комфортно при pH 7.0-8.0, температуре воды 18-23°C (обогреватель не нужен) и хорошей фильтрации, так как она производит много отходов. Избегай резких скачков pH — стабильность важнее точного числа."},
+    {kw:["halfmoon","180"], a:"Хорошо закреплённый Halfmoon раскрывается ровно на 180° с прямым внешним краем, без изгиба. Чтобы сохранить его здоровым, избегай ежедневного чрезмерного флейринга (это утомляет рыбку) и корми белковой пищей для поддержания размера плавника."},
+    {kw:["привет","здравствуй"], a:"Привет! Я ветеринарный ассистент этого гида. Опиши симптомы своей рыбки (например: гниль плавников, водянка, белая точка, плавательный пузырь), и я дам диагноз, изоляцию и лечение — отдельно для Бетты или золотой рыбки."},
+  ]
+};
+
+const kbLabels = {
+  es:{diag:"Diagnóstico", iso:"Aislamiento", treat:"Tratamiento", note:"Esto es una orientación general simulada, no reemplaza a un veterinario acuícola si el pez no mejora."},
+  en:{diag:"Diagnosis", iso:"Isolation", treat:"Treatment", note:"This is general simulated guidance, not a substitute for an aquatic veterinarian if the fish doesn't improve."},
+  ru:{diag:"Диагноз", iso:"Изоляция", treat:"Лечение", note:"Это общая смоделированная рекомендация, не заменяющая ветеринара-ихтиопатолога, если рыбке не становится лучше."}
+};
+
+function detectSpecies(msg){
+  const lower = msg.toLowerCase();
+  const bettaKw = ["betta","corona","crowntail","combtail","plakat","halfmoon","бетт","корон"];
+  const goldKw = ["goldfish","oranda","ranchu","dorada","carassius","cometa","comet","telescop","shubunkin","золот","оранд","ранч"];
+  const isBetta = bettaKw.some(k=>lower.includes(k));
+  const isGold = goldKw.some(k=>lower.includes(k));
+  if(isBetta && !isGold) return "betta";
+  if(isGold && !isBetta) return "goldfish";
+  return null;
+}
+
+function buildStructuredAnswer(entry, species){
+  const L = kbLabels[currentLang] || kbLabels.es;
+  if(entry.info) return entry.info;
+  let out = `1. ${L.diag}: ${entry.diagnostico}\n\n2. ${L.iso}: ${entry.aislamiento}\n\n3. ${L.treat}:`;
+  const tr = entry.tratamiento;
+  if(tr.general){ out += ` ${tr.general}`; }
+  else if(species === "betta" && tr.betta){ out += `\n• Betta: ${tr.betta}`; }
+  else if(species === "goldfish" && tr.goldfish){ out += `\n• Goldfish: ${tr.goldfish}`; }
+  else {
+    if(tr.betta) out += `\n• Betta: ${tr.betta}`;
+    if(tr.goldfish) out += `\n• Goldfish: ${tr.goldfish}`;
+  }
+  out += `\n\n${L.note}`;
+  return out;
+}
+
+function findAnswer(msg){
+  const lower = msg.toLowerCase();
+  const kb = vetKB[currentLang] || vetKB.es;
+  const hit = kb.find(entry => entry.kw.some(k=> lower.includes(k)));
+  if(!hit) return t("chat_fallback");
+  if(hit.diagnostico || hit.info) return buildStructuredAnswer(hit, detectSpecies(msg));
+  return hit.a;
+}
+
+const chatFab = document.getElementById("chatFab");
+const chatPanel = document.getElementById("chatPanel");
+const chatBody = document.getElementById("chatBody");
+const chatInput = document.getElementById("chatInput");
+let chatOpened = false;
+
+function appendMsg(text, role){
+  const div = document.createElement("div");
+  div.className = "chat-msg " + role;
+  div.textContent = text;
+  chatBody.appendChild(div);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+function openChat(){
+  chatPanel.classList.add("open");
+  if(!chatOpened){
+    chatOpened = true;
+    appendMsg(t("chat_greeting"), "bot");
+  }
+}
+
+chatFab.addEventListener("click", ()=>{
+  chatPanel.classList.contains("open") ? chatPanel.classList.remove("open") : openChat();
+});
+document.getElementById("chatClose").addEventListener("click", ()=> chatPanel.classList.remove("open"));
+
+function sendChat(){
+  const val = chatInput.value.trim();
+  if(!val) return;
+  appendMsg(val, "user");
+  chatInput.value = "";
+  const typingEl = document.createElement("div");
+  typingEl.className = "chat-typing";
+  typingEl.innerHTML = "<span></span><span></span><span></span>";
+  chatBody.appendChild(typingEl);
+  chatBody.scrollTop = chatBody.scrollHeight;
+  const delay = 700 + Math.random()*700;
+  setTimeout(()=>{
+    typingEl.remove();
+    appendMsg(findAnswer(val), "bot");
+  }, delay);
+}
+
+document.getElementById("chatSend").addEventListener("click", sendChat);
+chatInput.addEventListener("keydown", e=>{ if(e.key==="Enter") sendChat(); });
+
+/* ============ QUICK-ASK BAR (Colas) ============ */
+
+function quickAsk(){
+  const quickInput = document.getElementById("quickAskInput");
+  const val = quickInput.value.trim();
+  if(!val) return;
+  openChat();
+  chatInput.value = val;
+  quickInput.value = "";
+  sendChat();
+}
+document.getElementById("quickAskSend").addEventListener("click", quickAsk);
+document.getElementById("quickAskInput").addEventListener("keydown", e=>{ if(e.key==="Enter") quickAsk(); });
+
+/* ============ PANEL DE NOVEDADES SEMANALES ============ */
+
+const newsItems = {
+  es: [
+    {title:"Pzes (Alcorcón)", body:"Nuevo lote de Betta Crowntail de selección disponible con fotos individuales.", date:"Ejemplo semanal"},
+    {title:"Nascapers (Valencia)", body:"Ampliación del catálogo de variedades para acuario plantado.", date:"Ejemplo semanal"},
+    {title:"JansKampffischShop (Alemania)", body:"Nueva importación periódica de Betta con día de llegada anunciado.", date:"Ejemplo semanal"},
+    {title:"Ruinemans Aquarium Group (Países Bajos)", body:"Referencia de qué variedades están entrando al mercado europeo esta temporada (solo mayorista, no venta directa).", date:"Ejemplo semanal"},
+    {title:"Garnelio (Alemania)", body:"Catálogo actualizado de Betta splendens y otras variedades.", date:"Ejemplo semanal"},
+  ],
+  en: [
+    {title:"Pzes (Alcorcón)", body:"New batch of select Crowntail Bettas available with individual photos.", date:"Weekly example"},
+    {title:"Nascapers (Valencia)", body:"Expanded catalog of planted-tank varieties.", date:"Weekly example"},
+    {title:"JansKampffischShop (Germany)", body:"New periodic Betta import with announced arrival day.", date:"Weekly example"},
+    {title:"Ruinemans Aquarium Group (Netherlands)", body:"Reference for which varieties are entering the European market this season (wholesale only, not direct sales).", date:"Weekly example"},
+    {title:"Garnelio (Germany)", body:"Updated catalog of Betta splendens and other varieties.", date:"Weekly example"},
+  ],
+  ru: [
+    {title:"Pzes (Алькоркон)", body:"Новая партия селекционных Crowntail бетт с индивидуальными фото.", date:"Пример недели"},
+    {title:"Nascapers (Валенсия)", body:"Расширенный каталог разновидностей для растительных аквариумов.", date:"Пример недели"},
+    {title:"JansKampffischShop (Германия)", body:"Новая периодическая поставка бетт с объявленной датой прибытия.", date:"Пример недели"},
+    {title:"Ruinemans Aquarium Group (Нидерланды)", body:"Ориентир того, какие разновидности выходят на европейский рынок в этом сезоне (только опт, без прямых продаж).", date:"Пример недели"},
+    {title:"Garnelio (Германия)", body:"Обновлённый каталог Betta splendens и других разновидностей.", date:"Пример недели"},
+  ]
+};
+
+function renderNews(){
+  const el = document.getElementById("newsList");
+  const items = newsItems[currentLang] || newsItems.es;
+  el.innerHTML = items.map(n=>`
+    <div class="news-item"><b>${n.title}</b><br>${n.body}<span class="news-date">${n.date}</span></div>
+  `).join("");
+}
+renderNews();
+
+/* ============ INTERACCIONES GLOBALES (ripple + micro-rebote) ============ */
+/* Delegación de eventos: cubre también las tarjetas/botones que se re-renderizan dinámicamente. */
+
+const RIPPLE_SELECTOR = "button, .nav-btn, .species-toggle button, .lang-switch button, .color-card, .photo-card, .champion-card, .stage-card, .acc-head, .checklist label, .mobile-topnav button, .card-badge";
+
+document.addEventListener("click", (e)=>{
+  const target = e.target.closest(RIPPLE_SELECTOR);
+  if(!target) return;
+  const rect = target.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height) * 1.4;
+  const ripple = document.createElement("span");
+  ripple.className = "ripple-el";
+  ripple.style.width = ripple.style.height = size + "px";
+  ripple.style.left = (e.clientX - rect.left - size/2) + "px";
+  ripple.style.top = (e.clientY - rect.top - size/2) + "px";
+  const prevPosition = getComputedStyle(target).position;
+  if(prevPosition === "static") target.style.position = "relative";
+  target.style.overflow = target.style.overflow || "hidden";
+  target.appendChild(ripple);
+  ripple.addEventListener("animationend", ()=> ripple.remove());
+});
+</script>
+</body>
+</html>
